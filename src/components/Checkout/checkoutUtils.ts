@@ -13,12 +13,13 @@ const formatCurrency = (value: number) =>
 const formatWeight = (value: number) =>
   Number.isFinite(value) ? `${value.toFixed(1)} kg` : '0.0 kg';
 
-const normalizePhone = (value: string) => {
-  const digits = value.replace(/\D/g, '');
-  const localDigits = digits.startsWith('380') ? digits.slice(3) : digits;
+// An international number is kept as typed (E.164 allows up to 15 digits): only
+// formatting characters are dropped and a leading "+" is guaranteed. Numbers
+// outside Ukraine used to be rewritten into a made-up +380 number.
+const MAX_PHONE_DIGITS = 15;
 
-  return `+380${localDigits.slice(0, 9)}`;
-};
+const normalizePhone = (value: string) =>
+  `+${value.replace(/\D/g, '').slice(0, MAX_PHONE_DIGITS)}`;
 
 const getPreferredPaymentMethod = (): OrderPaymentMethod => {
   const storedValue = localStorage.getItem('checkout:last-payment-method');
