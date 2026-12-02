@@ -14,4 +14,8 @@
 
 .layout_content {
   width: 1440px;
+  /* Lets the content shrink to a narrow screen instead of stretching the page
+     to the widest thing inside it. */
+  min-width: 0;
+  max-width: 100%;
 }

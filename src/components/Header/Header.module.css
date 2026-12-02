@@ -90,3 +90,29 @@
 .userMessage {
   font-weight: 600;
 }
+
+/* Phones and small tablets: logo and icons on one row, the search below. The
+   labels under the icons are dropped (they stay available to screen readers);
+   four labelled icons next to the logo are wider than a 360 px screen. */
+@media (max-width: 768px) {
+  .container {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 10px 0;
+  }
+
+  /* The search and the icons become items of the header row. */
+  .headerContent {
+    display: contents;
+  }
+
+  .userActions {
+    order: 2;
+    margin-left: auto;
+    gap: 16px;
+  }
+
+  .actions {
+    gap: 16px;
+  }
+}

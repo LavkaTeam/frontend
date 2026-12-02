@@ -84,3 +84,15 @@
 .cardLinkWrapper:hover .cardLink {
   color: var(--color-brand-burgundy);
 }
+
+/* A 448 px card is wider than a phone screen: it takes the width it is given. */
+@media (max-width: 480px) {
+  .cardLinkWrapper {
+    max-width: 100%;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+  }
+}

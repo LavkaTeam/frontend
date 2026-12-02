@@ -78,3 +78,17 @@
   border-radius: 8px;
   background: var(--color-gray-200);
 }
+
+/* Previous and next on one row, the page numbers wrap below them. */
+@media (max-width: 768px) {
+  .buttonContainer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .paginationNumber {
+    order: 3;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}

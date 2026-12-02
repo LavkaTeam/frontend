@@ -183,3 +183,13 @@
 .showMoreBtn:hover {
   color: var(--color-brand-burgundy);
 }
+
+/* Above the products on a phone: not sticky (the header is taller there) and
+   short enough to leave the products in view. */
+@media (max-width: 768px) {
+  .container {
+    position: static;
+    max-width: none;
+    max-height: 320px;
+  }
+}

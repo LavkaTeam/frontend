@@ -116,3 +116,11 @@
     padding-bottom: 16px;
   }
 }
+
+/* The name may be long: it shrinks (and is cut) instead of pushing the action
+   buttons out of the sidebar. */
+@media (max-width: 768px) {
+  .userInfo {
+    min-width: 0;
+  }
+}

@@ -63,3 +63,31 @@
 .privacy:hover {
   color: var(--color-brand-burgundy);
 }
+
+/* Phones and small tablets: the link columns wrap, the bottom row stacks. */
+@media (max-width: 768px) {
+  .container {
+    gap: 40px;
+    padding: 40px 0 32px;
+  }
+
+  .topSection {
+    flex-wrap: wrap;
+    gap: 28px 40px;
+  }
+
+  .bottomSection {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-top: 24px;
+  }
+
+  .IconsList {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .privacy {
+    text-align: center;
+  }
+}

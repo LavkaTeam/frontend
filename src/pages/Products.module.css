@@ -224,3 +224,27 @@
 .clearAllBtn:hover {
   color: var(--color-brand-dark-burgundy);
 }
+
+/* Phones and small tablets: the title, the chips and the sorting stack. */
+@media (max-width: 768px) {
+  /* The filters go above the products instead of beside them. */
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .headerTopArea,
+  .titleWithChips {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .titleContainer {
+    width: auto;
+  }
+
+  .titleWithChips {
+    width: 100%;
+  }
+}

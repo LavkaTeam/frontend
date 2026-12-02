@@ -457,3 +457,12 @@
   text-decoration: none;
   color: inherit;
 }
+
+/* Narrower than a 330 px card plus the page margins: the card takes the width of
+   its column (it is still at most 330 px). */
+@media (max-width: 400px) {
+  .cardProduct {
+    width: 100%;
+    min-width: 0;
+  }
+}

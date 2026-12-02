@@ -76,3 +76,11 @@
   background: var(--color-gray-200);
   color: var(--color-gray-700);
 }
+
+/* On narrow screens the search is a row of its own, below the logo and icons. */
+@media (max-width: 768px) {
+  .searchBox {
+    order: 3;
+    max-width: none;
+  }
+}
