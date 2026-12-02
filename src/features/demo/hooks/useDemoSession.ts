@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 
-import { useCountdown } from '@/hooks/useCountdown';
 import { useToast } from '@/hooks/useToast';
 import { clearAuthTokens } from '@/shared/api/client';
 import { useAppDispatch } from '@/store/hooks';
@@ -10,10 +9,19 @@ import { extractErrorMessage, getRetryAfterSeconds } from '@/utils/error';
 
 import { createDemoSession, endDemo, resetDemo, switchDemoRole } from '../api';
 import { clearDemoClientState } from '../model/demoClientState';
+import {
+  getDemoCooldownSeconds,
+  startDemoCooldown,
+  subscribeToDemoCooldown,
+} from '../model/demoCooldown';
 import { demoCopy } from '../model/demoCopy';
 import { getCapacityRetrySeconds } from '../model/demoErrors';
 import { clearDemoExpiry } from '../model/demoExpiryStorage';
 import { setDemoExpired } from '../model/demoExpiryStore';
+import {
+  releaseDemoSession,
+  tryLockDemoSession,
+} from '../model/demoSessionLock';
 import { runDemoTransition } from '../model/demoTransition';
 import { finishDemoSession } from '../model/finishDemoSession';
 import type { DemoRole } from '../types';
@@ -50,21 +58,22 @@ export const useDemoSession = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const cooldown = useCountdown();
+  // The wait after a 429 or 503 is shared by every button that starts a sandbox.
+  const cooldownSeconds = useSyncExternalStore(
+    subscribeToDemoCooldown,
+    getDemoCooldownSeconds,
+  );
   const [isExiting, setIsExiting] = useState(false);
   // A double click fires two clicks before React renders the busy state, so
-  // the guard cannot be state: this one flips at once and is released when the
-  // request settles.
-  const lockRef = useRef(false);
-  const release = () => {
-    lockRef.current = false;
-  };
+  // the guard cannot be state: the lock flips at once, is shared with every
+  // other instance of this hook, and is released when the request settles.
+  const release = releaseDemoSession;
 
   const handleError = (error: unknown) => {
     // 429 (per-IP limit) and 503 (busy / starting) both say how long to wait.
     const seconds =
       getRetryAfterSeconds(error) || getCapacityRetrySeconds(error);
-    if (seconds > 0) cooldown.start(seconds);
+    if (seconds > 0) startDemoCooldown(seconds);
 
     showToast(extractErrorMessage(error, demoCopy.errors.generic), 'error');
   };
@@ -165,23 +174,19 @@ export const useDemoSession = () => {
 
   return {
     createSession: (role: DemoRole, from?: string) => {
-      if (lockRef.current || isBusy || cooldown.secondsLeft > 0) return;
-      lockRef.current = true;
+      if (isBusy || cooldownSeconds > 0 || !tryLockDemoSession()) return;
       createMutation.mutate({ role, from });
     },
     switchRole: () => {
-      if (lockRef.current || isBusy) return;
-      lockRef.current = true;
+      if (isBusy || !tryLockDemoSession()) return;
       switchMutation.mutate();
     },
     reset: (role: DemoRole) => {
-      if (lockRef.current || isBusy || cooldown.secondsLeft > 0) return;
-      lockRef.current = true;
+      if (isBusy || cooldownSeconds > 0 || !tryLockDemoSession()) return;
       resetMutation.mutate({ role });
     },
     exit: () => {
-      if (lockRef.current || isBusy) return;
-      lockRef.current = true;
+      if (isBusy || !tryLockDemoSession()) return;
       void exit();
     },
     creatingRole: isCreating ? createMutation.variables?.role : undefined,
@@ -191,7 +196,7 @@ export const useDemoSession = () => {
     isExiting,
     isBusy,
     isSlow: useSlowFlag(isCreating || isResetting, SLOW_AFTER_MS),
-    cooldownSeconds: cooldown.secondsLeft,
+    cooldownSeconds,
     // Last failure of create/switch/reset, for an inline message.
     error: createMutation.error ?? resetMutation.error ?? switchMutation.error,
   };

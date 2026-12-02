@@ -7,6 +7,7 @@ import type { AppDispatch } from '@/store';
 
 import type { DemoSessionResponse } from '../types';
 import { clearDemoClientState } from './demoClientState';
+import { saveClockOffset } from './demoClock';
 import { saveDemoExpiry } from './demoExpiryStorage';
 import { setDemoExpired } from './demoExpiryStore';
 
@@ -34,6 +35,9 @@ export const finishDemoSession = async (
 ) => {
   saveAuthTokens(response);
   saveDemoExpiry(response.demo.expiresAt);
+  // Only a sandbox that was just created says what time it is now; a role
+  // switch returns the creation time of an older one.
+  if (mode !== 'switch') saveClockOffset(response.demo.createdAt);
   setDemoExpired(false);
 
   if (mode !== 'create') {

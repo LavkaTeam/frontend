@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useIsAuthenticated } from '@/hooks/useIsAuthenticated';
 import { useUser } from '@/hooks/useUser';
 
+import { serverNow } from '../model/demoClock';
 import { readDemoExpiry } from '../model/demoExpiryStorage';
 import type { DemoRole } from '../types';
 
@@ -13,10 +14,10 @@ const MINUTE_MS = 60_000;
 export const useDemoStatus = () => {
   const isAuthenticated = useIsAuthenticated();
   const { data: user } = useUser();
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(() => serverNow());
 
   useEffect(() => {
-    const timerId = window.setInterval(() => setNow(Date.now()), MINUTE_MS);
+    const timerId = window.setInterval(() => setNow(serverNow()), MINUTE_MS);
 
     return () => window.clearInterval(timerId);
   }, []);
@@ -27,6 +28,12 @@ export const useDemoStatus = () => {
     (user?.demo ? user.demoExpiresAt : null) ||
     (isAuthenticated ? readDemoExpiry() : null);
   const expiresAtMs = expiresAt ? new Date(expiresAt).getTime() : null;
+
+  // A new sandbox also brings a new reading of the server clock: recount now,
+  // not at the next minute tick.
+  useEffect(() => {
+    setNow(serverNow());
+  }, [expiresAt]);
 
   return {
     isAuthenticated,

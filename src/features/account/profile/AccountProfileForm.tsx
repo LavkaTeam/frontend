@@ -1,8 +1,11 @@
+import { Suspense, lazy } from 'react';
+
 import { ChangePassword } from '@/components/ChangePassword/ChangePassword';
 import { ImageUploadModal } from '@/components/ImageUploadModal/ImageUploadModal';
 import { ConfirmModal } from '@/components/ui/ConfirmModal/ConfirmModal';
 import { Button } from '@/components/ui/Button';
 import { UploadFileIcon } from '@/components/ui/icons/UploadFileIcon';
+import { isDemoMode } from '@/features/demo/config';
 import type { UserResponse } from '@/types/user';
 
 import { AddressModal } from './components/AddressModal';
@@ -15,6 +18,11 @@ import {
 import { useAccountProfileForm } from './hooks/useAccountProfileForm';
 import layoutStyles from './AccountProfileForm.module.css';
 import sectionStyles from './components/sections/ProfileFormSections.module.css';
+
+// Demo deployment only; in production the import is dropped from the bundle.
+const DemoUploadHint = isDemoMode
+  ? lazy(() => import('@/features/demo/components/DemoHint/DemoUploadHint'))
+  : null;
 
 interface AccountProfileFormProps {
   user: UserResponse;
@@ -126,6 +134,12 @@ export const AccountProfileForm = ({
             </Button>
           </div>
         </div>
+
+        {DemoUploadHint ? (
+          <Suspense fallback={null}>
+            <DemoUploadHint />
+          </Suspense>
+        ) : null}
 
         <div className={layoutStyles.divider} />
 
