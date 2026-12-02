@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { useToast } from '@/hooks/useToast';
-import { clearAuthTokens } from '@/shared/api/client';
+import { clearAuthTokens, getAccessToken } from '@/shared/api/client';
 import { useAppDispatch } from '@/store/hooks';
 
 import { useDemoStatus } from '../../hooks/useDemoStatus';
@@ -19,6 +19,7 @@ import {
 } from '../../model/demoExpiryStorage';
 import { getDemoExpired, setDemoExpired } from '../../model/demoExpiryStore';
 import { WARNING_TIME_MS } from '../../model/formatTimeLeft';
+import { retireDemoToken } from '../../model/demoTransition';
 import { DemoExpiredModal } from '../DemoExpiredModal/DemoExpiredModal';
 
 // Invisible part of the demo, mounted once in the layout: it ends the session
@@ -36,6 +37,7 @@ const DemoRuntime = () => {
       if (getDemoExpired()) return;
 
       // Tokens go first, so the header is not left "signed in" behind the dialog.
+      retireDemoToken(getAccessToken());
       clearAuthTokens();
       clearDemoExpiry();
       clearDemoClientState(dispatch, queryClient);
