@@ -147,7 +147,9 @@ export const useDemoSession = () => {
         clearAuthTokens();
         clearDemoExpiry();
         setDemoExpired(false);
-        clearDemoClientState(dispatch, queryClient);
+        clearDemoClientState(dispatch, queryClient, {
+          keepPageMounted: false,
+        });
       });
       navigate('/demo');
     } finally {

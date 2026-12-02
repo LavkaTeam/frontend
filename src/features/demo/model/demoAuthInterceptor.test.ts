@@ -189,18 +189,28 @@ describe('demo 401 handling', () => {
     expect(calls.urls.some(isRefresh)).toBe(true);
   });
 
-  it('keeps ignoring late 401s of a sandbox that ended', async () => {
+  it('announces again while nobody has handled the event yet', async () => {
     const { client, events } = await setup(() => reply(401, expired));
 
+    // The listener is a lazy chunk: the first event can get lost on a page
+    // load, so every 401 of the dead sandbox has to announce it again.
     await expect(client.apiRequest('/orders/me')).rejects.toBeDefined();
-    expect(events.filter((event) => event === 'demo:expired')).toHaveLength(1);
-
-    // A second request with the same dead token must not open the dialog again
-    // or log the visitor out.
-    events.length = 0;
-    client.saveAuthTokens({ token: 'old-token', refreshToken: 'old-refresh' });
     await expect(client.apiRequest('/cart/me')).rejects.toBeDefined();
 
+    expect(events.filter((event) => event === 'demo:expired')).toHaveLength(2);
+    expect(events).not.toContain('auth:logout');
+  });
+
+  it('stays quiet about a sandbox once its token is retired', async () => {
+    const { client, transition, events } = await setup(() =>
+      reply(401, expired),
+    );
+
+    // What DemoRuntime does after it has shown the dialog.
+    transition.retireDemoToken(client.getAccessToken());
+    await expect(client.apiRequest('/orders/me')).rejects.toBeDefined();
+
+    expect(events).not.toContain('demo:expired');
     expect(events).not.toContain('auth:logout');
   });
 

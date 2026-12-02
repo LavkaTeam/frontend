@@ -1,16 +1,11 @@
 import {
-  getAccessToken,
   setUnauthorizedInterceptor,
   type UnauthorizedContext,
   type UnauthorizedDecision,
 } from '@/shared/api/client';
 
 import { dispatchDemoExpired } from './demoEvents';
-import {
-  isDemoTransition,
-  isRetiredDemoToken,
-  retireDemoToken,
-} from './demoTransition';
+import { isDemoTransition, isRetiredDemoToken } from './demoTransition';
 
 /**
  * Decides what a 401 means in the demo:
@@ -28,7 +23,9 @@ export const judgeDemoUnauthorized = ({
   if (isDemoTransition() || isRetiredDemoToken(sentToken)) return 'handled';
 
   if (code === 'DEMO_SESSION_EXPIRED') {
-    retireDemoToken(sentToken ?? getAccessToken());
+    // Not retired here: the listener (a lazy chunk) may not be mounted yet, so
+    // the next 401 must announce it again. DemoRuntime retires the token once
+    // it has actually handled the event.
     dispatchDemoExpired();
     return 'handled';
   }

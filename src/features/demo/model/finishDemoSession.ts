@@ -39,7 +39,7 @@ export const finishDemoSession = async (
   if (mode !== 'create') {
     clearDemoClientState(dispatch, queryClient);
   } else {
-    queryClient.clear();
+    void queryClient.resetQueries();
   }
 
   await queryClient.invalidateQueries({ queryKey: ['user'] });

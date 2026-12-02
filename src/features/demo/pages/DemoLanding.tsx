@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { Button } from '@/components/ui/Button';
 import { useIsAuthenticated } from '@/hooks/useIsAuthenticated';
@@ -16,6 +16,9 @@ import styles from './DemoLanding.module.css';
 // /demo: the entrance of the demo deployment.
 const DemoLanding = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  // A protected page that sent the visitor here is where they return to.
+  const from = (location.state as { from?: string } | null)?.from;
   const isAuthenticated = useIsAuthenticated();
   const { data: user } = useUser();
   const ttlHours = useDemoTtlHours();
@@ -46,7 +49,7 @@ const DemoLanding = () => {
             </Button>
           </div>
         ) : (
-          <DemoRoleCards />
+          <DemoRoleCards from={from} />
         )}
 
         <p className={styles.note}>{demoCopy.landing.sandboxNote(ttlHours)}</p>

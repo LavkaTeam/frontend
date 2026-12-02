@@ -32,7 +32,9 @@ const setup = () => {
   const order: string[] = [];
   saveAuthTokens.mockImplementation(() => order.push('saveAuthTokens'));
   const queryClient = {
-    clear: vi.fn(() => order.push('clear')),
+    resetQueries: vi.fn(async () => {
+      order.push('reset');
+    }),
     invalidateQueries: vi.fn(async () => {
       order.push('invalidate');
     }),
@@ -61,7 +63,7 @@ describe('finishDemoSession', () => {
     });
 
     expect(saveAuthTokens).toHaveBeenCalledWith(response);
-    expect(order).toEqual(['saveAuthTokens', 'clear', 'invalidate']);
+    expect(order).toEqual(['saveAuthTokens', 'reset', 'invalidate']);
     expect(queryClient.invalidateQueries).toHaveBeenCalledWith({
       queryKey: ['user'],
     });
