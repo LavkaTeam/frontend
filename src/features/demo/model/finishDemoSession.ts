@@ -41,7 +41,10 @@ export const finishDemoSession = async (
   setDemoExpired(false);
 
   if (mode !== 'create') {
-    clearDemoClientState(dispatch, queryClient);
+    // Switch and reset leave the page they were started from. The queries are
+    // cleared, not reset: a reset would refetch the old page at once, with the
+    // token of the other role (a seller page asking as a buyer gets 403).
+    clearDemoClientState(dispatch, queryClient, { keepPageMounted: false });
   } else {
     void queryClient.resetQueries();
   }

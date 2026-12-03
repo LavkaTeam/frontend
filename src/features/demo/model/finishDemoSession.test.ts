@@ -32,6 +32,9 @@ const setup = () => {
   const order: string[] = [];
   saveAuthTokens.mockImplementation(() => order.push('saveAuthTokens'));
   const queryClient = {
+    clear: vi.fn(() => {
+      order.push('clear');
+    }),
     resetQueries: vi.fn(async () => {
       order.push('reset');
     }),
@@ -63,7 +66,7 @@ describe('finishDemoSession', () => {
     });
 
     expect(saveAuthTokens).toHaveBeenCalledWith(response);
-    expect(order).toEqual(['saveAuthTokens', 'reset', 'invalidate']);
+    expect(order).toEqual(['saveAuthTokens', 'clear', 'invalidate']);
     expect(queryClient.invalidateQueries).toHaveBeenCalledWith({
       queryKey: ['user'],
     });
@@ -117,5 +120,26 @@ describe('finishDemoSession', () => {
 
     expect(dispatch).not.toHaveBeenCalled();
     expect(syncLocalUserData).toHaveBeenCalledTimes(1);
+  });
+
+  it('clears the queries for switch and reset but resets them for a new sandbox', async () => {
+    const { finishDemoSession } = await import('./finishDemoSession');
+
+    for (const [mode, expected] of [
+      ['switch', 'clear'],
+      ['reset', 'clear'],
+      ['create', 'reset'],
+    ] as const) {
+      const { order, queryClient, dispatch } = setup();
+
+      await finishDemoSession(response, {
+        queryClient: queryClient as never,
+        dispatch: dispatch as never,
+        mode,
+      });
+
+      expect(order).toContain(expected);
+      expect(order).not.toContain(expected === 'clear' ? 'reset' : 'clear');
+    }
   });
 });
