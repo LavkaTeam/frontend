@@ -30,7 +30,8 @@ const readDemoHost = () => {
     }
   }
 
-  return window.location.host;
+  // Unit tests run without a window.
+  return typeof window === 'undefined' ? '' : window.location.host;
 };
 
 export const demoHost = readDemoHost();
