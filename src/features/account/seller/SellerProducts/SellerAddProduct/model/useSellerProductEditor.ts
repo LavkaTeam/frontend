@@ -160,8 +160,13 @@ export const useSellerProductEditor = ({
         const serverFormData = product ? mapProductToFormData(product) : createEmptyProductForm();
         const serverImages = product
           ? await Promise.all(
+              // The main photo may also be listed in `images`: keep it once.
               [product.mainImage, ...(product.images || [])]
                 .filter(Boolean)
+                .filter(
+                  (image, index, all) =>
+                    all.findIndex((other) => other?.id === image?.id) === index,
+                )
                 .map((image, index) => createLocalImageFromRemote(image as ProductImage, index)),
             )
           : [];

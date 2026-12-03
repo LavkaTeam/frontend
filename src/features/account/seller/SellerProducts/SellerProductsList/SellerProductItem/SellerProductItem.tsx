@@ -52,7 +52,7 @@ export const SellerProductItem = ({ product, onEdit }: Props) => {
         <div className={styles.productCell}>
           <div className={styles.imageWrapper}>
             <img
-              src={product.mainImage?.url || '/placeholder-bottle.png'}
+              src={product.mainImage?.url || '/images/placeholder-bottle.svg'}
               alt={product.name}
               className={styles.productImg}
             />

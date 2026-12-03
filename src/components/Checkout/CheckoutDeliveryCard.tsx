@@ -113,7 +113,7 @@ const CheckoutDeliveryCard = forwardRef<HTMLDivElement, CheckoutDeliveryCardProp
               <InputField
                 id='shipping-phone'
                 label='Phone'
-                placeholder='+380XXXXXXXXX'
+                placeholder='+380931234567'
                 value={field.value}
                 error={errors.shippingDetails?.phone?.message}
                 onBlur={field.onBlur}

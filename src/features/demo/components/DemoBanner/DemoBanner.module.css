@@ -1,0 +1,140 @@
+/* A plain strip with a brand label: it reads as "not the real site" without
+   shouting over the header. */
+.banner {
+  /* Sticky like the header. Above the header (its menu opens over it), but
+     below the page's own drawers and dialogs. */
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  border-bottom: 1px solid var(--color-gray-200);
+  background: var(--color-primary-white);
+  color: var(--color-gray-800);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1440px;
+  min-height: 40px;
+  margin: 0 auto;
+  padding: 6px 24px;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color-brand-burgundy);
+  color: var(--color-primary-white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.label:hover {
+  background: var(--color-brand-dark-burgundy);
+}
+
+.separator {
+  color: var(--color-gray-500);
+}
+
+.session {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-gray-600);
+}
+
+.timeLow {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fbefee;
+  color: var(--color-brand-burgundy);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-gray-700);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.platform:hover {
+  color: var(--color-brand-burgundy);
+}
+
+.tryLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--color-brand-burgundy);
+  color: var(--color-primary-white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.tryLink:hover {
+  background: var(--color-brand-dark-burgundy);
+}
+
+.label:focus-visible,
+.platform:focus-visible,
+.tryLink:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid rgba(175, 38, 31, 0.5);
+  outline-offset: 2px;
+}
+
+.narrow {
+  display: none;
+}
+
+/* One line on narrow screens: "DEMO · 23h 12m · Menu". */
+@media (max-width: 768px) {
+  .inner {
+    gap: 8px;
+    padding: 6px 16px;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline;
+  }
+
+  .session {
+    gap: 12px;
+  }
+}

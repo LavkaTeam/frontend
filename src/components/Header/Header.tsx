@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from '../Logo';
 import { ShoppingCart } from '../ShoppingCart';
@@ -14,7 +15,16 @@ import {
   useIsAuthenticated,
   useIsShopper,
 } from '@/hooks/useIsAuthenticated';
+import { isDemoMode } from '@/features/demo/config';
 import styles from './Header.module.css';
+
+// Demo deployment only; in production the imports are dropped from the bundle.
+const DemoBadge = isDemoMode
+  ? lazy(() => import('@/features/demo/components/DemoBadge/DemoBadge'))
+  : null;
+const DemoLogout = isDemoMode
+  ? lazy(() => import('@/features/demo/components/DemoLogout/DemoLogout'))
+  : null;
 
 const Header = () => {
   const isAuthenticated = useIsAuthenticated();
@@ -35,7 +45,16 @@ const Header = () => {
     <header className={styles.wrapper}>
       <div className='container'>
         <div className={styles.container}>
-          <Logo />
+          {DemoBadge ? (
+            <div className={styles.brand}>
+              <Logo />
+              <Suspense fallback={null}>
+                <DemoBadge />
+              </Suspense>
+            </div>
+          ) : (
+            <Logo />
+          )}
 
           <div className={styles.headerContent}>
             <HeaderSearch />
@@ -69,11 +88,17 @@ const Header = () => {
                   </>
                 )}
               </div>
-              {isAuthenticated && (
-                <div className={styles.logoutButton} onClick={handleLogOut}>
-                  <HeaderIcon icon={<LogoutIcon />} iconText='Logout' />
-                </div>
-              )}
+              {isAuthenticated &&
+                (DemoLogout ? (
+                  // In the demo, leaving ends the sandbox.
+                  <Suspense fallback={null}>
+                    <DemoLogout className={styles.logoutButton} />
+                  </Suspense>
+                ) : (
+                  <div className={styles.logoutButton} onClick={handleLogOut}>
+                    <HeaderIcon icon={<LogoutIcon />} iconText='Logout' />
+                  </div>
+                ))}
             </div>
           </div>
         </div>

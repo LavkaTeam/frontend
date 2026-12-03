@@ -35,7 +35,7 @@ const FinanceFilters = ({
   onEndDateChange,
 }: FinanceFiltersProps) => {
   const statusOptions = [
-    { value: 'ALL', label: 'All statuses' },
+    { value: 'ALL', label: 'All' },
     ...TRANSACTION_STATUS_OPTIONS.map((option) => ({
       value: option,
       label: TRANSACTION_STATUS_LABELS[option],
@@ -58,7 +58,7 @@ const FinanceFilters = ({
           className={styles.filterField}
           label='By status'
           value={status || 'ALL'}
-          placeholder='All statuses'
+          placeholder='All'
           options={statusOptions}
           onSelect={(value) =>
             onStatusChange(value === 'ALL' ? undefined : (value as TransactionStatus))

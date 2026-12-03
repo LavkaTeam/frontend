@@ -9,7 +9,7 @@
 
 .HeaderMenu.sticky {
   position: sticky;
-  top: 80.5px; /* Sticks to the main header */
+  top: calc(80.5px + var(--demo-banner-height, 0px)); /* Sticks to the main header */
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
   border-bottom: 1px solid var(--color-gray-200);
 }

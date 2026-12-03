@@ -1,0 +1,133 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-brand-burgundy);
+  color: var(--color-primary-white);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  background: var(--color-brand-dark-burgundy);
+}
+
+.trigger:focus-visible,
+.item:focus-visible {
+  outline: 2px solid rgba(175, 38, 31, 0.5);
+  outline-offset: 2px;
+}
+
+.caret {
+  color: var(--color-primary-white);
+  transition: transform 0.2s ease;
+}
+
+.trigger[aria-expanded='true'] .caret {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 240px;
+  padding: 6px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 12px;
+  background: var(--color-primary-white);
+  box-shadow:
+    0 12px 16px -4px rgba(10, 13, 18, 0.12),
+    0 4px 6px -2px rgba(10, 13, 18, 0.05);
+  opacity: 0;
+  transform: translateY(-8px);
+  transform-origin: top right;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.menu.shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.item {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-gray-800);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover:not(:disabled) {
+  background: var(--color-gray-50);
+}
+
+.item:disabled {
+  color: var(--color-gray-400);
+  cursor: not-allowed;
+}
+
+.exit {
+  color: #b42318;
+}
+
+.current {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px 4px;
+  border-top: 1px solid var(--color-gray-200);
+  color: var(--color-gray-500);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--color-gray-50);
+}
+
+/* The banner shows this link itself on wide screens. */
+@media (min-width: 769px) {
+  .link {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .caret {
+    transition: none;
+  }
+}

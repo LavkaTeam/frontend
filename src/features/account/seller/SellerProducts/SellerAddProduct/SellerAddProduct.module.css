@@ -59,7 +59,7 @@
 
 .leftCol {
   position: sticky;
-  top: 112px;
+  top: calc(112px + var(--demo-banner-height, 0px));
   align-self: start;
 }
 

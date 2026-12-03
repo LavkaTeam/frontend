@@ -1,0 +1,24 @@
+/* Sits on the top-right corner of the logo, above the last letters, and takes
+   no room of its own: the header does not move. */
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -2px;
+  padding: 1px 6px;
+  border: 1px solid rgba(175, 38, 31, 0.28);
+  border-radius: 999px;
+  color: var(--color-primary-white);
+  background: var(--color-brand-burgundy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 14px;
+  pointer-events: none;
+}
+
+/* The banner already says DEMO, and a narrow header has no room for the tag. */
+@media (max-width: 768px) {
+  .badge {
+    display: none;
+  }
+}

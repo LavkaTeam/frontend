@@ -1,5 +1,5 @@
 .checkout {
-  --checkout-sticky-top: 90px;
+  --checkout-sticky-top: calc(90px + var(--demo-banner-height, 0px));
   padding-top: 32px;
   padding-bottom: 64px;
   font-family: Inter, sans-serif;
