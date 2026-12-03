@@ -113,9 +113,9 @@ export const demoCopy = {
     SELLER: [
       'Open Orders, accept a new order and ship it with a tracking number. Orders from shared buyers move on by themselves every few minutes: reload the list to see it.',
       'Generate an Invoice and a Delivery Note and download the PDFs (the first download renders the file and can take a few seconds).',
-      'Finances: balance and transactions, then request a payout. It is approved automatically in about a minute; reload to see it.',
+      'Finances: balance and transactions, then request a payout. It is approved automatically in 60 to 70 seconds; reload to see it.',
       'Analytics: the revenue chart for the year.',
-      'My Products: edit a product or create one with wholesale prices. It goes to review and is approved automatically in about 10 seconds; reload the list.',
+      'My Products: edit a product or create one with wholesale prices. It goes to review and is approved automatically in 10 to 20 seconds; reload the list.',
       'Switch to the Buyer view from the demo menu.',
     ],
     BUYER: [

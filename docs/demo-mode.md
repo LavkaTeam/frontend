@@ -9,9 +9,9 @@ demo screens or demo texts.
 |---|---|
 | Branch / PR | `feat/demo-mode` (from `master` `e60eca2`), [PR #68](https://github.com/LavkaTeam/frontend/pull/68): open, mergeable, CI green, **not merged** |
 | Size | 12 commits: the 7 of the first round and 5 fixes of the follow-up round (2026-12-02, `docs/planning/demo-followup-spec.md`, part B) |
-| Mobile header | separate branch `fix/mobile-header` from `master`, **pushed, no PR yet**: `a86e624` plus a second commit for the cart, the brand strip and the categories button; see [Follow-up round](#follow-up-round-2026-12-02). The second commit was checked for overflow only on pages without live data (the cart rows and the checkout were not re-measured with a filled cart), and a header problem found on a screenshot is still open: at 360 px the logo wraps onto a row of its own above the icons |
+| Mobile header | branch `fix/mobile-header`, **on hold: no PR, not to be merged** (responsive layout will be a separate task with a design); contents: `a86e624` plus a second commit for the cart, the brand strip and the categories button; see [Follow-up round](#follow-up-round-2026-12-02). The second commit was checked for overflow only on pages without live data (the cart rows and the checkout were not re-measured with a filled cart), and a header problem found on a screenshot is still open: at 360 px the logo wraps onto a row of its own above the icons |
 | Specs | `docs/planning/demo-frontend-spec.md` (v1.0) and `demo-frontend-spec-v1.1.md` (has priority) |
-| Checked against | backend `feat/demo-mode` `37f86ad`, running locally in Docker, on 2026-11-26 |
+| Checked against | backend `feat/demo-mode` `9454e89` (smoke 79 of 79), running locally in Docker, on 2026-12-03 (first round: `37f86ad`, 2026-11-26) |
 
 ## Status in short
 
@@ -19,9 +19,12 @@ demo screens or demo texts.
   sandbox, catalog and text search, cart and checkout, PDF and XLSX downloads, product moderation, the upload limit.
 - **The API contract matches.** No difference was found between the frontend types and what the backend returns.
 - **The frontend defects of the first round are fixed** (F1, F2, F3, the checkout phone, the missing placeholder, the
-  small items): see [Follow-up round](#follow-up-round-2026-12-02). They are committed on `feat/demo-mode`, **not pushed**.
-- **The demo is still not ready to show because of the backend:** sandbox products have no photos and the seller has
-  nothing to pay out ([B1, B3](#backend-defects)). The follow-up spec assigns them to the backend agent.
+  small items): see [Follow-up round](#follow-up-round-2026-12-02). They are pushed to `feat/demo-mode` (PR #68).
+- **The backend defects of the first round are fixed** in `9454e89` (photos, payout balance, logos, licence, phones,
+  faster simulator); see [Walkthrough of 2026-12-03](#walkthrough-of-2026-12-03). The whole "Things to try" list was
+  run again in the browser for both roles.
+- **Platform fees:** there is no fee step in the demo on purpose (the seller has no debt; the real payment exists only in
+  the admin API). The seller's "Pay fees" button only shows a "contact support" toast.
 - **Not done on purpose:** the inbox/bell addendum (spec: only after the demo is deployed and checked).
 
 ## Step 0 findings
@@ -297,7 +300,7 @@ Notes from the work:
 
 ### Backend defects
 
-For the backend repository; the frontend cannot fix them.
+For the backend repository; the frontend cannot fix them. **State on 2026-12-03 (backend `9454e89`): B1 to B4 are fixed** (every sandbox product has a photo, `availableForPayout` is positive, logos return 200, the licence "View" returns 200). The table is the record of what was found.
 
 | ID | Severity | Problem | Cause / evidence |
 |---|---|---|---|
@@ -315,6 +318,37 @@ These come from code that is also on `master`.
 | P1 | `SellerProductItem` pointed at `/placeholder-bottle.png`, which did not exist | **Fixed** here: `public/images/placeholder-bottle.svg`. This is a general fix, mention it in the PR |
 | P2 | Checkout rewrote any number that is not `+380…` into a made-up one | **Fixed** here (`normalizePhone`, `checkoutSchema`): the number is kept as typed and validated with the backend's rule (`+`, 10 to 15 digits). General fix, mention it in the PR. The backend now also seeds `+380` numbers in the sandbox I tested |
 | P3 | Pages wider than a 360 px screen; Wishlist, Cart and Exit off screen | **Fixed in a separate branch** (`fix/mobile-header`), see below |
+
+## Walkthrough of 2026-12-03
+
+Backend `9454e89` in Docker, frontend `feat/demo-mode` in a headless browser. Every step through the interface unless noted.
+
+| Role | Step | Result |
+|---|---|---|
+| Seller | Accept and ship an order with a tracking number | pass |
+| Seller | Generate Invoice and Delivery Note, download the PDF | pass (the delivery note is also created when the order ships) |
+| Seller | Finances: balance, request a payout | pass; approved after 63 s (guide: 60 to 70 s) |
+| Seller | Analytics | pass |
+| Seller | Edit a product | pass without uploading a photo; approved after 18 s (guide: 10 to 20 s) |
+| Seller | Switch to Buyer | pass |
+| Buyer | Add products of two suppliers to the cart | pass |
+| Buyer | Checkout with invoice and with online card payment | pass |
+| Buyer | Pay the unpaid card batch with the demo payment | pass |
+| Buyer | Orders in all statuses, order document, XLSX report | pass |
+| Buyer | Order from the paired supplier, switch to Seller, see it there | pass |
+| Buyer | Orders to shared suppliers move by themselves | measured on the previous build (about 2, 5 and 10 minutes); the backend document keeps those values, not re-measured |
+
+Changes made after it: the guide now says "60 to 70 seconds" for the payout and "10 to 20 seconds" for the product review.
+
+Found and **not changed** (outside the demo):
+
+- The product editor shows the main photo twice and logs React's "two children with the same key": `useSellerProductEditor.ts`
+  builds the list as `[product.mainImage, ...product.images]`, and the demo data lists the main photo in `images` too. The code is
+  on `master`; check whether real products do the same before changing it.
+- After "Switch to Buyer" from the seller's products page, one `GET /products/seller/me` is answered `403` (the page refetches
+  with the buyer's token before the redirect). No toast, no visible effect.
+- A delivered invoice or cash-on-delivery order stays "Awaiting payment" until the seller presses "Complete": this is how
+  the backend works (confirmed in its document), not a defect.
 
 ## Follow-up round (2026-12-02)
 
