@@ -326,3 +326,42 @@
     height: 40px;
   }
 }
+
+/* Below desktop widths: photo and name on the first row, price, quantity, total
+   and delete share the row below instead of six fixed columns (at 1024 px the
+   summary column leaves too little room for them). */
+@media (max-width: 1360px) {
+  .cardWrapper {
+    padding: 12px;
+  }
+
+  .cardContent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 12px;
+    column-gap: 10px;
+  }
+
+  .cardContent > * {
+    min-width: 0;
+  }
+
+  .cardInfo {
+    flex: 1 1 0;
+  }
+
+  .cardPriceWrap,
+  .cardTotalWrap {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 1360px) {
+  .skeletonPrice,
+  .skeletonTax,
+  .skeletonQuantity,
+  .skeletonTotal {
+    max-width: 100%;
+  }
+}

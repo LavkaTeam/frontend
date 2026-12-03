@@ -393,3 +393,44 @@
     opacity: 0.6;
   }
 }
+
+/* Phones and small tablets: the summary goes below the sellers' lists. */
+@media (max-width: 768px) {
+  .cartLayout {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cardsLayout {
+    min-width: 0;
+  }
+
+  .aside {
+    position: static;
+    width: 100%;
+  }
+
+  .totalPrice {
+    min-width: 0;
+    max-width: none;
+    border-radius: 16px;
+  }
+
+  .sellerGroupHeader {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 16px 16px;
+  }
+}
+
+/* Between phone and desktop widths the summary column shrinks with the page
+   instead of pushing it wider. */
+@media (max-width: 1360px) {
+  .cardsLayout {
+    min-width: 0;
+  }
+
+  .totalPrice {
+    min-width: 0;
+    max-width: 330px;
+  }
+}

@@ -42,23 +42,14 @@
   font-weight: 600;
 }
 
-/* Phones and small tablets: the brand logos scroll inside their own row instead
-   of widening the page, and the strip no longer sticks (the header above it is
-   two rows tall here, so a fixed offset would overlap it). */
-@media (max-width: 768px) {
-  .HeaderMenu.sticky {
-    position: static;
-    box-shadow: none;
-  }
-
+/* Narrower than the 1440 px layout: the brand logos scroll inside their own
+   strip instead of widening the page. */
+@media (max-width: 1180px) {
   .HeaderMenuContainer {
-    flex-wrap: wrap;
     min-width: 0;
   }
 
-  /* On a row of its own below the categories button. */
   .brandList {
-    flex: 1 1 100%;
     min-width: 0;
     justify-content: flex-start;
     gap: 24px;
@@ -72,5 +63,23 @@
 
   .brandLogo {
     flex: none;
+  }
+}
+
+/* Phones and small tablets: the strip is a row of its own below the categories
+   button and no longer sticks (the header above it is two rows tall here, so a
+   fixed offset would overlap it). */
+@media (max-width: 768px) {
+  .HeaderMenu.sticky {
+    position: static;
+    box-shadow: none;
+  }
+
+  .HeaderMenuContainer {
+    flex-wrap: wrap;
+  }
+
+  .brandList {
+    flex: 1 1 100%;
   }
 }

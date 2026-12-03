@@ -85,3 +85,15 @@
     opacity: 0;
   }
 }
+
+/* The 330 px button may not be wider than a narrow screen. */
+@media (max-width: 768px) {
+  .categoryMenu {
+    max-width: 100%;
+  }
+
+  .categoryButton {
+    width: 100%;
+    max-width: 330px;
+  }
+}
