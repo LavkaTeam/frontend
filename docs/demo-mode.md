@@ -8,9 +8,9 @@ demo screens or demo texts.
 | | |
 |---|---|
 | Branch / PR | `feat/demo-mode` (from `master` `e60eca2`), [PR #68](https://github.com/LavkaTeam/frontend/pull/68): open, mergeable, CI green, **not merged** |
-| Size | 12 commits: the 7 of the first round and 5 fixes of the follow-up round (2026-12-02, `docs/planning/demo-followup-spec.md`, part B) |
+| Size | 12 commits: the 7 of the first round and 5 fixes of the follow-up round (2026-12-02, part B of the follow-up spec) |
 | Mobile header | branch `fix/mobile-header`, **on hold: no PR, not to be merged** (responsive layout will be a separate task with a design); contents: `a86e624` plus a second commit for the cart, the brand strip and the categories button; see [Follow-up round](#follow-up-round-2026-12-02). The second commit was checked for overflow only on pages without live data (the cart rows and the checkout were not re-measured with a filled cart), and a header problem found on a screenshot is still open: at 360 px the logo wraps onto a row of its own above the icons |
-| Specs | `docs/planning/demo-frontend-spec.md` (v1.0) and `demo-frontend-spec-v1.1.md` (has priority) |
+| Specs | the frontend spec v1.0 and v1.1 (v1.1 has priority); kept outside the repository |
 | Checked against | backend `feat/demo-mode` `9454e89` (smoke 79 of 79), running locally in Docker, on 2026-12-03 (first round: `37f86ad`, 2026-11-26) |
 
 ## Status in short
@@ -357,7 +357,7 @@ Not a defect:
 
 ## Follow-up round (2026-12-02)
 
-Part B of `docs/planning/demo-followup-spec.md`.
+Part B of the follow-up spec.
 
 | Spec item | Result |
 |---|---|
