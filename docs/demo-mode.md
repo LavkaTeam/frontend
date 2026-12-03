@@ -340,13 +340,18 @@ Backend `9454e89` in Docker, frontend `feat/demo-mode` in a headless browser. Ev
 
 Changes made after it: the guide now says "60 to 70 seconds" for the payout and "10 to 20 seconds" for the product review.
 
-Found and **not changed** (outside the demo):
+Found, then **fixed on 2026-12-03** (separate commits in PR #68):
 
-- The product editor shows the main photo twice and logs React's "two children with the same key": `useSellerProductEditor.ts`
-  builds the list as `[product.mainImage, ...product.images]`, and the demo data lists the main photo in `images` too. The code is
-  on `master`; check whether real products do the same before changing it.
-- After "Switch to Buyer" from the seller's products page, one `GET /products/seller/me` is answered `403` (the page refetches
-  with the buyer's token before the redirect). No toast, no visible effect.
+- The product editor showed the main photo twice and logged React's "two children with the same key": the list was built as
+  `[product.mainImage, ...product.images]` and the demo data lists the main photo in `images` too. Photos are now
+  de-duplicated by id in `useSellerProductEditor.ts` (code that is also on `master`, so this is a general fix; mention it in the PR).
+- After "Switch to Buyer" from the seller's products page one `GET /products/seller/me` was answered `403`: the reset of the
+  queries refetched the old page with the buyer's token. Switch and reset clear the queries again; a new sandbox and the end
+  of a sandbox still reset them (the page behind the dialog has to load again). Checked live: no 403 after a switch or a reset
+  from the products page, and a switch on the orders page still shows the buyer's data.
+
+Not a defect:
+
 - A delivered invoice or cash-on-delivery order stays "Awaiting payment" until the seller presses "Complete": this is how
   the backend works (confirmed in its document), not a defect.
 
