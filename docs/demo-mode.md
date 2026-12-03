@@ -59,8 +59,8 @@ What the repository already had, and what it meant for the demo.
 |---|---|---|---|
 | `VITE_API_URL` | `https://api.demo.b2bar.tech/api` | the production API | |
 | `VITE_DEMO_MODE` | `true` | not set | switches demo mode on |
-| `VITE_PROD_URL` | `https://b2bar.tech` | not set | footer link in the demo (this value is the default) |
-| `VITE_DEMO_URL` | not set | optional | adds a "Try the demo" link to the production footer |
+| `VITE_PLATFORM_URL` | not set | not set | address of the real platform for the links in the demo (banner, menu, landing, footer); the links are hidden when it is not set. `VITE_PROD_URL` is the old name and still works |
+| `VITE_DEMO_URL` | optional | optional | in production: adds a "Try the demo" link to the footer; in the demo: the host shown in the browser sketch on `/demo` (the current host if unset) |
 | `VITE_DEMO_MOCK` | dev server only | not set | fake backend for UI work |
 | `VITE_DEMO_MOCK_DELAY` | dev server only | not set | delay of the fake backend, ms |
 
@@ -71,18 +71,18 @@ everything (Vite plugin `demoNoIndex`). At runtime the tab title is kept prefixe
 
 | Place | Demo behaviour |
 |---|---|
-| Every page | Banner above the header. Signed in: role, time left (highlighted under 10 minutes), **Menu**. Anonymous: "Try the demo". At 768 px and below it is one line: `DEMO · time · Menu` |
-| Header | `DEMO` badge next to the logo (hidden at 768 px and below). Anonymous: "Try demo" replaces "Account". Logout becomes **Exit** and ends the sandbox |
-| Home | Compact Buyer and Seller cards for visitors without a sandbox |
-| `/demo` | Two role cards, a note on the sandbox lifetime (from `/demo/info`), an honesty statement. With a sandbox: "Continue to my account" and "Start fresh" (a reset) |
-| `/login` | The two role cards instead of the password form |
+| Every page | Banner above the header, sticky together with it (the header and the other sticky blocks take its height from the `--demo-banner-height` CSS variable). Signed in: role, time left (highlighted under 10 minutes), **Menu**. Anonymous: "Try the demo". At 768 px and below it is one line: `DEMO · time · Menu` |
+| Header | `DEMO` badge next to the logo (hidden at 768 px and below). "Account" as in production (it leads to `/demo` without a sandbox). Logout becomes **Exit** and ends the sandbox |
+| Home | A white banner for visitors without a sandbox: Buyer and Seller buttons, a link to `/demo` and a sketch of the seller analytics |
+| `/demo` | A Buyer / Seller switch with a sketch of the matching account screen (the host comes from `VITE_DEMO_URL`), six tiles of what to try, the path of one order, three notes on the sandbox (private, reset, lifetime from `/demo/info`). With a sandbox: "Continue to my account" and "Start fresh" (a reset) |
+| `/login` | Redirects to `/demo` (the state is kept, so the visitor returns to the page that asked for a login) |
 | `/register`, `/forgot-password`, `/reset-password`, `/verify-email` | Redirect to `/demo` |
 | Menu | Switch view, Reset (with confirmation), Things to try, Exit, current view |
 | Things to try | A side panel with steps for the current role; the buyer is told the name of the paired supplier |
 | Account | "Messages" tab hidden; the onboarding tour starts once per sandbox user |
 | Profile | "Edit password" replaced by a note; upload size note on the licence card |
 | `/admin` (signed in) | "The admin panel is not part of the demo." |
-| Footer | "Portfolio demo. Not a real marketplace." and a link to the main site |
+| Footer | "This is a demo version of the B2Bar platform with fictional data." and a link to the real platform, the last line of the footer |
 | Sandbox ended | A dialog that does not close on Escape or a backdrop click: Explore as Buyer, Explore as Seller, Back to catalog |
 | 5 minutes left | One warning toast per sandbox |
 
@@ -176,9 +176,9 @@ last used payment method.
 | `config.ts`, `types.ts`, `api.ts`, `init.ts` | switch, contract, calls, start-up (interceptor, error texts, title) |
 | `mock.ts` | fake backend, dev server only |
 | `model/` | `demoAuthInterceptor`, `demoTransition`, `demoEvents`, `finishDemoSession`, `demoClientState`, `demoErrors`, `demoCopy`, `demoSchemas` (used by tests only), `demoExpiryStorage`, `demoExpiryStore`, `formatTimeLeft`, `demoSessionLock`, `demoCooldown`, `demoClock` |
-| `hooks/` | `useDemoSession`, `useDemoStatus`, `useDemoInfo` |
-| `components/` | `DemoBanner`, `DemoBadge`, `DemoMenu`, `DemoGuide`, `DemoRoleCards`, `DemoHomeCta`, `DemoExpiredModal`, `DemoRuntime`, `DemoLogout`, `DemoTryButton`, `DemoFooterNote`, `DemoHint` (password, upload, admin) |
-| `pages/` | `DemoLanding`, `DemoLoginPage` |
+| `hooks/` | `useDemoSession`, `useDemoStatus`, `useDemoInfo`, `usePresence` |
+| `components/` | `DemoBanner`, `DemoBadge`, `DemoMenu`, `DemoGuide`, `DemoHomeCta`, `DemoRolePicker` (with `DemoPreview`), `DemoExplore`, `DemoOrderFlow`, `DemoReveal`, `DemoIcon`, `DemoExpiredModal`, `DemoRuntime`, `DemoLogout`, `DemoFooterNote`, `DemoHint` (password, upload, admin) |
+| `pages/` | `DemoLanding` |
 
 ## Spec compliance
 
@@ -423,7 +423,7 @@ The fake backend answers only the demo and session calls; other signed-in calls 
 
 1. Deploy the demo backend first (its document, section "Deployment (demo)"), including the Atlas Search index.
 2. Create a second Vercel project from the same repository and `master`. `vercel.json` stays as it is.
-3. Set `VITE_API_URL`, `VITE_DEMO_MODE=true`, `VITE_PROD_URL`.
+3. Set `VITE_API_URL`, `VITE_DEMO_MODE=true`, `VITE_PLATFORM_URL`.
 4. Add the domain, for example `demo.b2bar.tech`, and put it in the backend's `DEMO_ALLOWED_ORIGINS`.
 5. Check: banner and `[DEMO]` title; `/robots.txt` and the `noindex` tag; both roles; product photos; text search;
    licence "View"; the first click after the server has been idle.
