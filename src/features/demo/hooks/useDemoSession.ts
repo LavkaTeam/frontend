@@ -26,7 +26,8 @@ import { runDemoTransition } from '../model/demoTransition';
 import { finishDemoSession } from '../model/finishDemoSession';
 import type { DemoRole } from '../types';
 
-export const DEMO_HOME_ROUTE = '/account?tab=orders';
+// No tab in the address: the account opens on its first tab (the profile).
+export const DEMO_HOME_ROUTE = '/account';
 const SLOW_AFTER_MS = 8000;
 
 // True once `active` has lasted longer than `afterMs`: a cold demo server

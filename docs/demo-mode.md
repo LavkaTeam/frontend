@@ -123,7 +123,7 @@ text appears.
 4. reload the user;
 5. for **create** only, merge the guest cart, as after a login.
 
-Then the app opens `/account?tab=orders` (create from `/login` returns to the page that asked for a login).
+Then the app opens `/account`, on its first tab (create from `/login` returns to the page that asked for a login).
 
 **Exit:** `DELETE /demo/session` (errors ignored) → drop tokens and expiry → clear client state → `/demo`.
 `localStorage.clear()` is never called.
