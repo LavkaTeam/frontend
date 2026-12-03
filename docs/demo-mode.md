@@ -421,13 +421,28 @@ The fake backend answers only the demo and session calls; other signed-in calls 
 
 ## Deployment (demo)
 
+Stage 1 runs two Vercel projects from the same repository (`LavkaTeam/frontend`, branch `master`) with identical build
+settings: Vite preset, Node 22.x, default install and build commands, `vercel.json` unchanged. Only the variables differ
+(they are built into the bundle, so a change needs a redeploy; never put secrets in `VITE_*`):
+
+| Variable | Project `b2bar` (platform) | Project `b2bar-demo` (demo) |
+|---|---|---|
+| `VITE_API_URL` | platform API + `/api` | demo API + `/api` |
+| `VITE_DEMO_MODE` | not set | `true` |
+| `VITE_PLATFORM_URL` | not set | the platform site |
+| `VITE_DEMO_URL` | the demo site | the demo site |
+
+Order:
+
 1. Deploy the demo backend first (its document, section "Deployment (demo)"), including the Atlas Search index.
-2. Create a second Vercel project from the same repository and `master`. `vercel.json` stays as it is.
-3. Set `VITE_API_URL`, `VITE_DEMO_MODE=true`, `VITE_PLATFORM_URL`.
-4. Add the domain, for example `demo.b2bar.tech`, and put it in the backend's `DEMO_ALLOWED_ORIGINS`.
-5. Check: banner and `[DEMO]` title; `/robots.txt` and the `noindex` tag; both roles; product photos; text search;
-   licence "View"; the first click after the server has been idle.
-6. Optionally set `VITE_DEMO_URL` on the production project.
+2. Create the second Vercel project, connect the same repository and `master`, copy the build settings of the platform
+   project, set the variables above, deploy.
+3. Put the demo site origin in the demo backend's `DEMO_ALLOWED_ORIGINS` (and the platform site origin in the platform
+   backend's CORS settings).
+4. Check on the live addresses: banner and `[DEMO]` title; `/robots.txt` and the `noindex` tag; both roles; product
+   photos; text search; licence "View"; the first click after the server has been idle ("waking up" text); no CORS errors
+   in the console of either site. On the platform: no demo text in the JS, the footer link "Try the demo", sign-in,
+   catalogue, search.
 
 ## Adding a new demo restriction
 

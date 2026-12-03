@@ -42,23 +42,28 @@ pnpm run dev
 
 The same code runs as a **demo**: a visitor gets a ready-made buyer or seller
 account in one click, with private fictional data that is deleted after a few
-hours. The demo is a second deployment (for example `demo.b2bar.tech`) that
-talks to a demo backend (`APP_ENV=demo`, see `docs/9-demo-mode.md` of the
-backend). A build without `VITE_DEMO_MODE` is the normal site and contains no
-demo code.
+hours. The demo is a second deployment that talks to a demo backend
+(`APP_ENV=demo`, see `docs/9-demo-mode.md` of the backend). A build without
+`VITE_DEMO_MODE` is the normal site and contains no demo code.
 
-| Variable | Demo | Production |
+**Stage 1 (test environment)** uses two Vercel projects built from the same
+repository, branch `master`, with identical build settings (Vite preset, Node
+22.x, default install and build commands, `vercel.json` unchanged). Only the
+environment variables differ. They are baked into the bundle at build time, so
+change them and redeploy. They are public: never put secrets in `VITE_*`.
+
+| Variable | Project `b2bar` (platform) | Project `b2bar-demo` (demo) |
 |---|---|---|
-| `VITE_API_URL` | `https://api.demo.b2bar.tech/api` | the production API |
-| `VITE_DEMO_MODE` | `true` | not set |
-| `VITE_PLATFORM_URL` | address of the real platform for the links in the demo (banner, menu, landing, footer); the links are hidden without it. `VITE_PROD_URL` is the old name and still works | not set |
-| `VITE_DEMO_URL` | not set | optional, e.g. `https://demo.b2bar.tech`: adds a "Try the demo" link to the footer |
+| `VITE_API_URL` | platform API, `<platform API host>/api` | demo API, `<demo API host>/api` |
+| `VITE_DEMO_MODE` | not set | `true` |
+| `VITE_PLATFORM_URL` | not set | address of the platform site (links "Main platform" and "Open the real platform") |
+| `VITE_DEMO_URL` | address of the demo site (footer link "Try the demo") | address of the demo site (host shown in the sketch on `/demo`) |
 
-Set them in the Vercel project of the demo (a second project from the same
-repository and the `master` branch; `vercel.json` stays as it is). The demo
-build adds `noindex` to the page and a `robots.txt` that disallows everything.
-The backend must allow the demo origin (`DEMO_ALLOWED_ORIGINS`), otherwise CORS
-blocks every request.
+`VITE_PROD_URL` is the old name of `VITE_PLATFORM_URL` and still works. The
+links are hidden when their variable is not set. The demo build adds `noindex`
+to the page and a `robots.txt` that disallows everything. Each backend must
+allow its own site origin in its CORS settings (the demo backend:
+`DEMO_ALLOWED_ORIGINS`), otherwise the browser blocks every request.
 
 Where the demo code lives: `src/features/demo/**`. Shared files only reach it
 through `isDemoMode` checks and lazy imports, so a production build drops it
