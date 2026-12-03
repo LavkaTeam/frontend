@@ -25,9 +25,6 @@ const DemoBadge = isDemoMode
 const DemoLogout = isDemoMode
   ? lazy(() => import('@/features/demo/components/DemoLogout/DemoLogout'))
   : null;
-const DemoTryButton = isDemoMode
-  ? lazy(() => import('@/features/demo/components/DemoTryButton/DemoTryButton'))
-  : null;
 
 const Header = () => {
   const isAuthenticated = useIsAuthenticated();
@@ -64,19 +61,12 @@ const Header = () => {
 
             <div className={styles.userActions}>
               <div className={styles.actions}>
-                {/* The demo has no login: "Try demo" takes the place of Account. */}
-                {DemoTryButton && !isAuthenticated ? (
-                  <Suspense fallback={null}>
-                    <DemoTryButton />
-                  </Suspense>
-                ) : (
-                  <Link to={accountLink}>
-                    <HeaderIcon
-                      icon={<AccountIcon />}
-                      iconText={isAdmin ? 'Admin' : 'Account'}
-                    />
-                  </Link>
-                )}
+                <Link to={accountLink}>
+                  <HeaderIcon
+                    icon={<AccountIcon />}
+                    iconText={isAdmin ? 'Admin' : 'Account'}
+                  />
+                </Link>
 
                 {!isAdmin && (
                   <>

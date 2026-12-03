@@ -2,6 +2,7 @@ import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { Layout } from '@/Layout';
 import { Loader } from '@/components/ui/Loader';
 import { lazy, Suspense, type ReactElement } from 'react';
+import { LoginToDemo } from './LoginToDemo';
 import { ProtectedRoute } from './ProtectedRoute';
 import { isDemoMode } from '@/features/demo/config';
 
@@ -112,7 +113,9 @@ export const router = createBrowserRouter([
       },
       {
         path: '/login',
-        element: (
+        element: isDemoMode ? (
+          <LoginToDemo />
+        ) : (
           <Suspense fallback={<Loader />}>
             <Login />
           </Suspense>
