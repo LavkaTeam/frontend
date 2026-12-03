@@ -1,10 +1,14 @@
-/* Dark wood with an orange label: clearly "not the real site" without the
-   red of errors and of the brand. White on #27211c passes AA. */
+/* A plain strip with a brand label: it reads as "not the real site" without
+   shouting over the header. */
 .banner {
-  position: relative;
-  z-index: 1100;
-  background: var(--color-brand-wood-bark);
-  color: var(--color-primary-white);
+  /* Sticky like the header. Above the header (its menu opens over it), but
+     below the page's own drawers and dialogs. */
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  border-bottom: 1px solid var(--color-gray-200);
+  background: var(--color-primary-white);
+  color: var(--color-gray-800);
   font-size: 14px;
   line-height: 20px;
 }
@@ -31,15 +35,15 @@
 .label {
   padding: 2px 8px;
   border-radius: 6px;
-  background: var(--color-brand-orange);
-  color: #1b1511;
+  background: var(--color-brand-burgundy);
+  color: var(--color-primary-white);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 
 .separator {
-  opacity: 0.6;
+  color: var(--color-gray-500);
 }
 
 .session {
@@ -47,30 +51,61 @@
   flex-shrink: 0;
   align-items: center;
   gap: 16px;
-}
-
-.time {
-  font-variant-numeric: tabular-nums;
+  color: var(--color-gray-600);
 }
 
 .timeLow {
   padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(200, 114, 27, 0.25);
-  color: #ffd9a8;
+  background: #fbefee;
+  color: var(--color-brand-burgundy);
+  font-size: 13px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-gray-700);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.platform:hover {
+  color: var(--color-brand-burgundy);
 }
 
 .tryLink {
-  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--color-brand-burgundy);
   color: var(--color-primary-white);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
 .tryLink:hover {
-  color: #ffd9a8;
+  background: var(--color-brand-dark-burgundy);
+}
+
+.platform:focus-visible,
+.tryLink:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid rgba(175, 38, 31, 0.5);
+  outline-offset: 2px;
 }
 
 .narrow {

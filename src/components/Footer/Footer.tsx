@@ -85,11 +85,6 @@ const Footer = () => {
               ) : null}
             </ul>
           </div>
-          {DemoFooterNote ? (
-            <Suspense fallback={null}>
-              <DemoFooterNote />
-            </Suspense>
-          ) : null}
           <div className={styles.bottomSection}>
             <address className={styles.IconsList}>
               <ul className={styles.Icons}>
@@ -168,6 +163,11 @@ const Footer = () => {
               Privacy Policy
             </Link>
           </div>
+          {DemoFooterNote ? (
+            <Suspense fallback={null}>
+              <DemoFooterNote />
+            </Suspense>
+          ) : null}
         </div>
       </div>
     </footer>

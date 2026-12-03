@@ -51,7 +51,7 @@ demo code.
 |---|---|---|
 | `VITE_API_URL` | `https://api.demo.b2bar.tech/api` | the production API |
 | `VITE_DEMO_MODE` | `true` | not set |
-| `VITE_PROD_URL` | `https://b2bar.tech` (link in the demo footer) | not set |
+| `VITE_PLATFORM_URL` | address of the real platform for the links in the demo (banner, menu, landing, footer); the links are hidden without it. `VITE_PROD_URL` is the old name and still works | not set |
 | `VITE_DEMO_URL` | not set | optional, e.g. `https://demo.b2bar.tech`: adds a "Try the demo" link to the footer |
 
 Set them in the Vercel project of the demo (a second project from the same

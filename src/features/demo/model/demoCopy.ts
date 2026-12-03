@@ -1,6 +1,7 @@
 // Every visible demo text in one place. Tone: short and honest. The mode is
 // called the "demo environment" or "sandbox", the card payment of the existing
 // feature "demo payment", so the two are not mixed up.
+import type { DemoIconName } from '../components/DemoIcon/DemoIcon';
 import type { DemoRole } from '../types';
 
 export const roleLabel: Record<DemoRole, string> = {
@@ -12,8 +13,9 @@ export const demoCopy = {
   banner: {
     title: 'DEMO ENVIRONMENT',
     notice: 'Fictional data · No real orders, payments or emails',
+    platform: 'Main platform',
     exploringAs: (role: DemoRole) => `You are exploring as ${roleLabel[role]}`,
-    deletedIn: (time: string) => `Sandbox deleted in ${time}`,
+    endsIn: (time: string) => `Ends in ${time}`,
     compact: (time: string) => `DEMO · ${time}`,
     menu: 'Menu',
     tryDemo: 'Try the demo',
@@ -24,6 +26,7 @@ export const demoCopy = {
     reset: 'Reset my demo',
     exit: 'Exit demo',
     currentView: (role: DemoRole) => `Current view: ${roleLabel[role]}`,
+    timeLeft: (time: string) => `Active for ${time}`,
   },
   reset: {
     title: 'Reset your demo?',
@@ -33,42 +36,145 @@ export const demoCopy = {
     done: 'Demo data reset',
   },
   landing: {
-    title: 'Explore B2bar with a ready-made demo account',
+    title: 'Explore the platform with a ready demo account',
     subtitle:
-      'B2bar is a B2B marketplace where bars, restaurants and wholesale buyers order from several suppliers, and suppliers manage products, orders, documents and finances.',
-    honesty:
-      'This is a portfolio demo. Companies, products and people are fictional. No real orders, payments or emails are made.',
-    sandboxNote: (hours: number) =>
-      `Your sandbox is private to you, resets on demand and is deleted after ${hours} hours.`,
-    backToCatalog: 'Back to catalog',
+      'This is a demo environment with fictional companies and products. Pick a role and get a test account in one click: no sign-up, no password.',
+    chooseRole: 'I want to try it as',
+    previewBadge: 'Demo data',
+    flow: {
+      title: 'Follow one order from cart to completed',
+      text: 'Place it as a Buyer, then switch to Seller and move it forward.',
+      steps: [
+        {
+          status: 'New',
+          title: 'Order placed',
+          who: 'Buyer checks out the cart',
+          role: 'Buyer',
+          icon: 'cart',
+        },
+        {
+          status: 'Processing',
+          title: 'Accepted',
+          who: 'Seller confirms stock',
+          role: 'Seller',
+          icon: 'check',
+        },
+        {
+          status: 'Shipped',
+          title: 'On the way',
+          who: 'Seller adds tracking',
+          role: 'Seller',
+          icon: 'truck',
+        },
+        {
+          status: 'Delivered',
+          title: 'Received',
+          who: 'Buyer gets the goods',
+          role: 'Buyer',
+          icon: 'box',
+        },
+        {
+          status: 'Completed',
+          title: 'Closed',
+          who: 'Invoice and documents ready',
+          role: 'Seller',
+          icon: 'file',
+        },
+      ] as {
+        status: string;
+        title: string;
+        who: string;
+        role: string;
+        icon: DemoIconName;
+      }[],
+    },
+    sandbox: {
+      private: {
+        title: 'Private to you',
+        text: 'Nobody else sees what you change.',
+      },
+      reset: {
+        title: 'Reset anytime',
+        text: 'Start from fresh data in one click.',
+      },
+      deleted: (hours: number) => ({
+        title: `Gone after ${hours} hours`,
+        text: 'Your sandbox is deleted automatically.',
+      }),
+    },
+    explore: {
+      title: 'What you can try in five minutes',
+      items: [
+        {
+          role: 'Buyer',
+          title: 'One cart, several suppliers',
+          text: 'Checkout splits the cart into one order per supplier.',
+          visual: 'split',
+        },
+        {
+          role: 'Buyer',
+          title: 'Search and filters',
+          text: 'Find products by name, country, strength and price.',
+          visual: 'search',
+        },
+        {
+          role: 'Buyer',
+          title: 'Orders to XLSX',
+          text: 'Export your order history for the accountant.',
+          visual: 'table',
+        },
+        {
+          role: 'Seller',
+          title: 'Order lifecycle',
+          text: 'Accept, ship with tracking, mark as delivered.',
+          visual: 'status',
+        },
+        {
+          role: 'Seller',
+          title: 'Documents in one click',
+          text: 'Invoices and delivery notes for every order.',
+          visual: 'docs',
+        },
+        {
+          role: 'Seller',
+          title: 'Finances and analytics',
+          text: 'Payouts, platform fee and sales by month.',
+          visual: 'chart',
+        },
+      ] as {
+        role: string;
+        title: string;
+        text: string;
+        visual: 'split' | 'search' | 'table' | 'status' | 'docs' | 'chart';
+      }[],
+    },
     continue: 'Continue to my account',
     startFresh: 'Start fresh',
-    loginNote:
-      'Accounts are created automatically in the demo. No password needed.',
   },
   roles: {
     BUYER: {
       title: 'Buyer',
-      tagline: 'A bar or restaurant ordering from several suppliers',
-      sees: [
-        'Catalog and search',
-        'Cart and checkout across suppliers',
-        'Orders and documents',
+      tagline: 'A bar or restaurant that orders from several suppliers.',
+      features: [
+        { icon: 'search', text: 'Search the wholesale catalog' },
+        { icon: 'cart', text: 'One cart, several suppliers' },
+        { icon: 'file', text: 'Orders, invoices and XLSX export' },
       ],
     },
     SELLER: {
       title: 'Seller',
-      tagline: 'A supplier managing products and orders',
-      sees: [
-        'Products and wholesale prices',
-        'Orders from new to delivered',
-        'Documents, finances and analytics',
+      tagline: 'A supplier that manages products and fulfils orders.',
+      features: [
+        { icon: 'tag', text: 'Products and wholesale prices' },
+        { icon: 'truck', text: 'Orders from new to delivered' },
+        { icon: 'chart', text: 'Documents, finances and analytics' },
       ],
     },
   },
   homeCta: {
     title: 'Try B2bar as a Buyer or a Seller',
-    text: 'No registration: pick a role and get a ready-made account in one click.',
+    text: 'A ready-made account in one click. No sign-up, no password.',
+    more: 'Learn more about the demo',
   },
   cta: {
     explore: (role: DemoRole) => `Explore as ${roleLabel[role]}`,
@@ -93,8 +199,8 @@ export const demoCopy = {
     admin: 'The admin panel is not part of the demo.',
   },
   footer: {
-    note: 'Portfolio demo. Not a real marketplace.',
-    site: 'Visit the main site',
+    note: 'This is a demo version of the B2Bar platform with fictional data.',
+    site: 'Open the real platform',
   },
   errors: {
     readOnly: 'This action is disabled in the demo.',
@@ -109,21 +215,72 @@ export const demoCopy = {
   },
   guide: {
     title: 'Things to try',
+    subtitle: 'A few quick ways to look around. Tap a card to go there.',
     close: 'Close',
+    open: 'Open',
     SELLER: [
-      'Open Orders, accept a new order and ship it with a tracking number. Orders from shared buyers move on by themselves every few minutes: reload the list to see it.',
-      'Generate an Invoice and a Delivery Note and download the PDFs (the first download renders the file and can take a few seconds).',
-      'Finances: balance and transactions, then request a payout. It is approved automatically in 60 to 70 seconds; reload to see it.',
-      'Analytics: the revenue chart for the year.',
-      'My Products: edit a product or create one with wholesale prices. It goes to review and is approved automatically in 10 to 20 seconds; reload the list.',
-      'Switch to the Buyer view from the demo menu.',
+      {
+        icon: 'truck',
+        title: 'Fulfil an order',
+        text: 'Accept a new order and ship it with a tracking number.',
+        to: '/account?tab=orders',
+      },
+      {
+        icon: 'file',
+        title: 'Create documents',
+        text: 'Generate an invoice and a delivery note, then download the PDFs.',
+        to: '/account?tab=orders',
+      },
+      {
+        icon: 'wallet',
+        title: 'Request a payout',
+        text: 'Approved automatically in about a minute. Reload to see it.',
+        to: '/account?tab=finances',
+      },
+      {
+        icon: 'chart',
+        title: 'Check analytics',
+        text: 'Revenue for this year compared with the last one.',
+        to: '/account?tab=analytics',
+      },
+      {
+        icon: 'tag',
+        title: 'Add a product',
+        text: 'Goes to review and is approved in about 15 seconds.',
+        to: '/account?tab=products',
+      },
+      {
+        icon: 'swap',
+        title: 'See the buyer side',
+        text: 'Switch to the buyer view right here.',
+        action: 'switch',
+      },
     ],
     BUYER: [
-      'Add products from two suppliers to your cart.',
-      'Check out with different payment methods.',
-      'Pay for the unpaid order batch with the demo payment.',
-      'My Orders: statuses and documents, and the XLSX export. Orders to shared suppliers move through the statuses on their own in about 10 minutes.',
-      'To see an order from the seller side, order from your own paired supplier (named below), then switch to the Seller view. Orders to shared suppliers are not visible to the seller of your sandbox.',
+      {
+        icon: 'cart',
+        title: 'Fill the cart',
+        text: 'Add products from two different suppliers.',
+        to: '/products',
+      },
+      {
+        icon: 'card',
+        title: 'Check out',
+        text: 'Try the payment methods and the demo card payment.',
+        to: '/cart',
+      },
+      {
+        icon: 'file',
+        title: 'Follow your orders',
+        text: 'Statuses, documents and the XLSX export.',
+        to: '/account?tab=orders',
+      },
+      {
+        icon: 'swap',
+        title: 'See the seller side',
+        text: 'Order from your paired supplier, then switch the view here.',
+        action: 'switch',
+      },
     ],
     paired: (name: string) => `Your paired supplier: ${name}`,
   },

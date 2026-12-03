@@ -1,11 +1,15 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import { Button } from '@/components/ui/Button';
 import { useIsAuthenticated } from '@/hooks/useIsAuthenticated';
 import { useUser } from '@/hooks/useUser';
 import { useNavigate } from 'react-router-dom';
 
-import { DemoRoleCards } from '../components/DemoRoleCards/DemoRoleCards';
+import { DemoIcon } from '../components/DemoIcon/DemoIcon';
+import { DemoReveal } from '../components/DemoReveal/DemoReveal';
+import { DemoExplore } from '../components/DemoExplore/DemoExplore';
+import { DemoOrderFlow } from '../components/DemoOrderFlow/DemoOrderFlow';
+import { DemoRolePicker } from '../components/DemoRolePicker/DemoRolePicker';
 import { useDemoSession, DEMO_HOME_ROUTE } from '../hooks/useDemoSession';
 import { useDemoTtlHours } from '../hooks/useDemoInfo';
 import { demoCopy } from '../model/demoCopy';
@@ -25,11 +29,20 @@ const DemoLanding = () => {
   const session = useDemoSession();
   const isInSandbox = isAuthenticated && Boolean(user?.demo);
 
+  const sandbox = demoCopy.landing.sandbox;
+  const facts = [
+    { ...sandbox.private, icon: 'shield' as const },
+    { ...sandbox.reset, icon: 'refresh' as const },
+    { ...sandbox.deleted(ttlHours), icon: 'clock' as const },
+  ];
+
   return (
     <div className='container'>
       <section className={styles.page}>
-        <h1 className={styles.title}>{demoCopy.landing.title}</h1>
-        <p className={styles.subtitle}>{demoCopy.landing.subtitle}</p>
+        <header className={styles.hero}>
+          <h1 className={styles.title}>{demoCopy.landing.title}</h1>
+          <p className={styles.subtitle}>{demoCopy.landing.subtitle}</p>
+        </header>
 
         {isInSandbox ? (
           <div className={styles.actions}>
@@ -49,15 +62,30 @@ const DemoLanding = () => {
             </Button>
           </div>
         ) : (
-          <DemoRoleCards from={from} />
+          <DemoRolePicker from={from} />
         )}
 
-        <p className={styles.note}>{demoCopy.landing.sandboxNote(ttlHours)}</p>
-        <p className={styles.honesty}>{demoCopy.landing.honesty}</p>
+        <DemoExplore />
 
-        <Link to='/products' className={styles.back}>
-          {demoCopy.landing.backToCatalog}
-        </Link>
+        <DemoReveal>
+          <DemoOrderFlow />
+        </DemoReveal>
+
+        <ul className={styles.facts}>
+          {facts.map((fact, index) => (
+            <li key={fact.title}>
+              <DemoReveal delay={index * 100} className={styles.factSlot}>
+                <article className={styles.fact}>
+                  <span className={styles.factIcon}>
+                    <DemoIcon name={fact.icon} size={34} />
+                  </span>
+                  <p className={styles.factTitle}>{fact.title}</p>
+                  <p className={styles.factText}>{fact.text}</p>
+                </article>
+              </DemoReveal>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

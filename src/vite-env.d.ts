@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   // 'true' on the demo deployment only.
   readonly VITE_DEMO_MODE?: string;
   // Link back to the real site, shown by the demo.
+  readonly VITE_PLATFORM_URL?: string;
   readonly VITE_PROD_URL?: string;
   // Production only, optional: shows a "Try the demo" link.
   readonly VITE_DEMO_URL?: string;

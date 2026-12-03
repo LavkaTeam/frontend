@@ -3,9 +3,14 @@ import { useRef, useState } from 'react';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
 
+import { prodSiteUrl } from '../../config';
 import { useDemoSession } from '../../hooks/useDemoSession';
+import { useDemoStatus } from '../../hooks/useDemoStatus';
+import { usePresence } from '../../hooks/usePresence';
 import { demoCopy } from '../../model/demoCopy';
+import { formatTimeLeft } from '../../model/formatTimeLeft';
 import type { DemoRole } from '../../types';
+import { DemoIcon } from '../DemoIcon/DemoIcon';
 import { DemoGuide } from '../DemoGuide/DemoGuide';
 
 import styles from './DemoMenu.module.css';
@@ -25,6 +30,9 @@ const DemoMenu = ({ role }: DemoMenuProps) => {
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const session = useDemoSession();
+  const { msLeft } = useDemoStatus();
+  const { isMounted, isShown } = usePresence(isOpen, 200);
+  const timeLeft = msLeft === null ? null : formatTimeLeft(msLeft);
 
   useOnClickOutside(rootRef, () => setIsOpen(false));
 
@@ -44,11 +52,14 @@ const DemoMenu = ({ role }: DemoMenuProps) => {
         }}
       >
         {demoCopy.banner.menu}
-        <span className={styles.caret} aria-hidden='true' />
+        <DemoIcon name='chevronDown' size={16} className={styles.caret} />
       </button>
 
-      {isOpen ? (
-        <div className={styles.menu} role='menu'>
+      {isMounted ? (
+        <div
+          className={`${styles.menu} ${isShown ? styles.shown : ''}`}
+          role='menu'
+        >
           <button
             type='button'
             role='menuitem'
@@ -86,6 +97,16 @@ const DemoMenu = ({ role }: DemoMenuProps) => {
           >
             {demoCopy.banner.thingsToTry}
           </button>
+          {prodSiteUrl ? (
+            <a
+              role='menuitem'
+              className={`${styles.item} ${styles.link}`}
+              href={prodSiteUrl}
+              rel='noopener noreferrer'
+            >
+              {demoCopy.banner.platform}
+            </a>
+          ) : null}
           <button
             type='button'
             role='menuitem'
@@ -98,7 +119,10 @@ const DemoMenu = ({ role }: DemoMenuProps) => {
           >
             {demoCopy.menu.exit}
           </button>
-          <p className={styles.current}>{demoCopy.menu.currentView(role)}</p>
+          <div className={styles.current}>
+            <p>{demoCopy.menu.currentView(role)}</p>
+            {timeLeft ? <p>{demoCopy.menu.timeLeft(timeLeft)}</p> : null}
+          </div>
         </div>
       ) : null}
 
@@ -119,6 +143,8 @@ const DemoMenu = ({ role }: DemoMenuProps) => {
         role={role}
         isOpen={isGuideOpen}
         onClose={() => setIsGuideOpen(false)}
+        onSwitch={() => session.switchRole()}
+        isBusy={session.isBusy}
       />
     </div>
   );

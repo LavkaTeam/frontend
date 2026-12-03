@@ -1,4 +1,7 @@
-.note {
+/* Plain line at the very end of the footer: no box, no padding. */
+.bar {
+  /* The footer leaves a wide gap above; the note belongs to the bottom row. */
+  margin-top: -44px;
   color: var(--color-gray-600);
   font-size: 14px;
   line-height: 20px;
@@ -6,6 +9,16 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
   color: var(--color-brand-burgundy);
   font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.link:hover {
+  color: var(--color-brand-dark-burgundy);
 }
