@@ -40,6 +40,12 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.label:hover {
+  background: var(--color-brand-dark-burgundy);
 }
 
 .separator {
@@ -101,6 +107,7 @@
   background: var(--color-brand-dark-burgundy);
 }
 
+.label:focus-visible,
 .platform:focus-visible,
 .tryLink:focus-visible {
   border-radius: 4px;

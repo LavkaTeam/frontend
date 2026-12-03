@@ -42,10 +42,10 @@ const DemoBanner = () => {
     <div ref={ref} className={styles.banner} role='status'>
       <div className={styles.inner}>
         <p className={styles.notice}>
-          <strong className={styles.label}>
+          <Link to='/demo' className={styles.label}>
             <span className={styles.wide}>{demoCopy.banner.title}</span>
             <span className={styles.narrow}>DEMO</span>
-          </strong>
+          </Link>
           <span className={`${styles.separator} ${styles.wide}`}>·</span>
           <span className={styles.wide}>{demoCopy.banner.notice}</span>
         </p>
