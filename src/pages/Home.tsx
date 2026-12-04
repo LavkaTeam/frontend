@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { discoverCards } from '@/data/discoverData';
@@ -14,13 +14,19 @@ import { Pagination } from '@/components/Pagination';
 import { PageSection } from '@/components/PageSection/PageSection';
 import { Divider } from '@/components/ui/Divider';
 import { Space } from '@/components/ui/Space';
-import { Button } from '@/components/ui/Button';
 import {
   CardRelatedLead,
   CardRelatedLeadSkeleton,
 } from '@/components/CardRelatedLead';
 
+import { isDemoMode } from '@/features/demo/config';
+
 import styles from './Home.module.css';
+
+// Demo deployment only; in production the import is dropped from the bundle.
+const DemoHomeCta = isDemoMode
+  ? lazy(() => import('@/features/demo/components/DemoHomeCta/DemoHomeCta'))
+  : null;
 
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array];
@@ -117,6 +123,12 @@ const Home = () => {
       <main>
         <HeroSection />
 
+        {DemoHomeCta ? (
+          <Suspense fallback={null}>
+            <DemoHomeCta />
+          </Suspense>
+        ) : null}
+
         <PageSection title='Bestsellers'>
           {isBestsellersLoading ? (
             renderSkeletons(4)
@@ -164,17 +176,16 @@ const Home = () => {
                   CardComponent={CardProduct}
                   noBottomMargin
                   overlayActive={isTopSelectPageLoading}
-                  footer={
-                    isTopSelectLastPage && totalPages > 0 ? (
-                      <Link
-                        to='/products'
-                        className={styles.topSelectButtonLink}
-                      >
-                        <Button variant='secondary'>View all products</Button>
-                      </Link>
-                    ) : null
-                  }
                 />
+                {/* Under the grid, above the pagination; last page only. */}
+                {isTopSelectLastPage && totalPages > 0 && (
+                  <div className={styles.viewAll}>
+                    <Link to='/products' className={styles.viewAllLink}>
+                      View all products
+                      <span aria-hidden='true'>→</span>
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {totalPages > 0 && (

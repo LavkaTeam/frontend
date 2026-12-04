@@ -3,7 +3,10 @@ import { ConfirmModal } from '@/components/ui/ConfirmModal';
 
 import { ProductImageGallery } from './ProductImageGallery/ProductImageGallery';
 import { ProductForm } from './ProductForm/ProductForm';
-import { useSellerProductEditor, type SellerProductEditorMode } from './model/useSellerProductEditor';
+import {
+  useSellerProductEditor,
+  type SellerProductEditorMode,
+} from './model/useSellerProductEditor';
 import { SellerAddProductSkeleton } from './skeleton';
 import styles from './SellerAddProduct.module.css';
 
@@ -67,6 +70,30 @@ export const SellerAddProduct = ({
           </Button>
         </div>
       </div>
+
+      {editor.moderation ? (
+        <div
+          className={`${styles.moderationBanner} ${
+            editor.moderation.kind === 'UNDER_REVIEW'
+              ? styles.moderationBannerPending
+              : ''
+          }`}
+          role='status'
+        >
+          <span className={styles.moderationIcon} aria-hidden='true'>
+            {editor.moderation.kind === 'UNDER_REVIEW' ? '…' : '!'}
+          </span>
+          <div>
+            <p className={styles.moderationTitle}>{editor.moderation.title}</p>
+            {editor.moderation.reason ? (
+              <p className={styles.moderationReason}>
+                Reason: {editor.moderation.reason}
+              </p>
+            ) : null}
+            <p className={styles.moderationText}>{editor.moderation.text}</p>
+          </div>
+        </div>
+      ) : null}
 
       <div className={styles.contentGrid}>
         <div className={styles.leftCol}>

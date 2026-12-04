@@ -1,6 +1,8 @@
 import type { SellerProductSummary } from '@/types/productCard';
 
 import { EditProductIcon } from '@/components/ui/icons/EditProductIcon';
+import { Tooltip } from '@/components/ui/Tooltip';
+import { getModerationNotice } from '@/utils/productModeration';
 
 import styles from './SellerProductItem.module.css';
 
@@ -33,6 +35,7 @@ const getStatusClass = (status: string) => {
 };
 
 export const SellerProductItem = ({ product, onEdit }: Props) => {
+  const notice = getModerationNotice(product);
   const shouldShowVolume =
     product.category !== 'BARWARE_ACCESSORIES' &&
     typeof product.volume === 'number' &&
@@ -49,7 +52,7 @@ export const SellerProductItem = ({ product, onEdit }: Props) => {
         <div className={styles.productCell}>
           <div className={styles.imageWrapper}>
             <img
-              src={product.mainImage?.url || '/placeholder-bottle.png'}
+              src={product.mainImage?.url || '/images/placeholder-bottle.svg'}
               alt={product.name}
               className={styles.productImg}
             />
@@ -71,24 +74,40 @@ export const SellerProductItem = ({ product, onEdit }: Props) => {
       <td className={styles.cellWithBorder}>${product.price.toFixed(2)}</td>
       <td className={styles.cellWithBorder}>
         <div className={styles.statusCell}>
-          <span
-            className={`${styles.status} ${getStatusClass(product.status)}`}
-          >
-            {formatStatusText(product.status)}
-          </span>
-          {product.adminBlocked ? (
-            <span
-              className={styles.moderation}
-              title={product.moderationReason}
+          {notice && notice.kind !== 'UNDER_REVIEW' ? (
+            // Only the status here; the reason is in the tooltip and on the
+            // edit page, so the row keeps its height. A blocked or rejected
+            // product is always hidden, so one badge says it all.
+            <Tooltip
+              content={
+                <>
+                  <strong>{notice.title}</strong>
+                  {notice.reason ? (
+                    <>
+                      <br />
+                      {notice.reason}
+                    </>
+                  ) : null}
+                </>
+              }
             >
-              Blocked by administrator
-              {product.moderationReason ? (
-                <span className={styles.moderationReason}>
-                  {product.moderationReason}
-                </span>
-              ) : null}
+              <span
+                className={`${styles.status} ${
+                  notice.kind === 'BLOCKED'
+                    ? styles.statusBlocked
+                    : styles.statusRejected
+                }`}
+              >
+                {notice.kind === 'BLOCKED' ? 'Blocked' : 'Rejected'}
+              </span>
+            </Tooltip>
+          ) : (
+            <span
+              className={`${styles.status} ${getStatusClass(product.status)}`}
+            >
+              {formatStatusText(product.status)}
             </span>
-          ) : null}
+          )}
         </div>
       </td>
       <td>

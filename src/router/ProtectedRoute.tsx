@@ -2,6 +2,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { Loader } from '@/components/ui/Loader';
 import { AccessDenied } from '@/components/AccessDenied/AccessDenied';
 import { useUser } from '@/hooks/useUser';
+import { isDemoMode } from '@/features/demo/config';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -19,7 +20,9 @@ export const ProtectedRoute = ({
   if (!user) {
     return (
       <Navigate
-        to='/login'
+        // The demo has no login form: its entrance is where a visitor without a
+        // session (or with a dead one) starts.
+        to={isDemoMode ? '/demo' : '/login'}
         replace
         state={{ from: `${location.pathname}${location.search}` }}
       />

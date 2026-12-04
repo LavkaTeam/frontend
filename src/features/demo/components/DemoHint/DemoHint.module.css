@@ -1,0 +1,43 @@
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gray-600);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-gray-200);
+  color: var(--color-gray-600);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Info icon as tall as an input (44px), with the text in a tooltip. */
+.tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 8px;
+  background: var(--color-gray-50);
+  color: var(--color-gray-500);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tip:hover {
+  border-color: var(--color-gray-400);
+  color: var(--color-gray-700);
+}

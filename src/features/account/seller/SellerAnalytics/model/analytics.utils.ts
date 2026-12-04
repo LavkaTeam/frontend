@@ -196,6 +196,18 @@ export const formatCurrency = (value?: number | null) => {
   }).format(value);
 };
 
+// Cards have little room: whole dollars, no cents (24,567.75 -> $24,568).
+export const formatCurrencyWhole = (value?: number | null) => {
+  if (typeof value !== 'number' || Number.isNaN(value)) return '$0';
+
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(value);
+};
+
 export const formatTrendValue = (value?: number | null) => {
   if (typeof value !== 'number' || Number.isNaN(value)) return '0%';
 
@@ -252,7 +264,7 @@ export const getMetricCards = (
       id: 'totalRevenue',
       label: 'Orders in dollars',
       numericValue: metrics?.totalRevenue ?? 0,
-      formatValue: formatCurrency,
+      formatValue: formatCurrencyWhole,
       accent: 'green',
       trendValue: formatTrendValue(revenueTrend),
       trendDirection,
@@ -262,7 +274,7 @@ export const getMetricCards = (
       id: 'netProfit',
       label: 'Net Profit',
       numericValue: metrics?.netProfit ?? 0,
-      formatValue: formatCurrency,
+      formatValue: formatCurrencyWhole,
       accent: 'orange',
       trendValue: formatTrendValue(revenueTrend),
       trendDirection,
@@ -352,7 +364,7 @@ export const getHighlightCards = (
       id: 'averageOrderValue',
       label: 'Average Order Value',
       numericValue: dashboard?.averageOrderValue ?? 0,
-      formatValue: formatCurrency,
+      formatValue: formatCurrencyWhole,
       accent: 'green',
       description: 'Average revenue per completed order.',
     },

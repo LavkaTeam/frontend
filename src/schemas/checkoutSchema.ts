@@ -9,11 +9,21 @@ const paymentMethods = z.enum([
 
 const deliveryTypes = z.enum(['COURIER', 'WAREHOUSE']);
 
-const phoneRegex = /^\+380\d{9}$/;
+// International format, the same rule the backend applies to profile phones:
+// "+", a non-zero first digit, 10 to 15 digits in total.
+const phoneRegex = /^\+[1-9]\d{9,14}$/;
 const nameRegex = /^[A-Za-zА-Яа-яІіЇїЄєҐґ' -]+$/;
 const addressRegex = /^[A-Za-zА-Яа-яІіЇїЄєҐґ0-9'".,/\-()# ]+$/;
 
 const trimmedOptionalString = z.string().trim().optional();
+
+export const phoneSchema = z
+  .string()
+  .trim()
+  .regex(
+    phoneRegex,
+    'Enter a phone number in international format, e.g. +380931234567',
+  );
 
 const firstNameSchema = z
   .string()
@@ -59,10 +69,7 @@ export const checkoutSchema = z
     shippingDetails: z.object({
       firstName: firstNameSchema,
       lastName: lastNameSchema,
-      phone: z
-        .string()
-        .trim()
-        .regex(phoneRegex, 'Enter a valid phone number in format +380XXXXXXXXX'),
+      phone: phoneSchema,
       city: citySchema,
       deliveryType: deliveryTypes,
       warehouseNumber: trimmedOptionalString,

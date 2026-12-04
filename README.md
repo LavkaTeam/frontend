@@ -36,3 +36,44 @@ cd frontend
 pnpm install
 pnpm run dev
 ```
+
+
+## 🎭 Demo deployment
+
+The same code runs as a **demo**: a visitor gets a ready-made buyer or seller
+account in one click, with private fictional data that is deleted after a few
+hours. The demo is a second deployment that talks to a demo backend
+(`APP_ENV=demo`, see `docs/9-demo-mode.md` of the backend). A build without
+`VITE_DEMO_MODE` is the normal site and contains no demo code.
+
+**Stage 1 (test environment)** uses two Vercel projects built from the same
+repository, branch `master`, with identical build settings (Vite preset, Node
+22.x, default install and build commands, `vercel.json` unchanged). Only the
+environment variables differ. They are baked into the bundle at build time, so
+change them and redeploy. They are public: never put secrets in `VITE_*`.
+
+| Variable | Project `b2bar` (platform) | Project `b2bar-demo` (demo) |
+|---|---|---|
+| `VITE_API_URL` | platform API, `<platform API host>/api` | demo API, `<demo API host>/api` |
+| `VITE_DEMO_MODE` | not set | `true` |
+| `VITE_PLATFORM_URL` | not set | address of the platform site (links "Main platform" and "Open the real platform") |
+| `VITE_DEMO_URL` | address of the demo site (footer link "Try the demo") | address of the demo site (host shown in the sketch on `/demo`) |
+
+`VITE_PROD_URL` is the old name of `VITE_PLATFORM_URL` and still works. The
+links are hidden when their variable is not set. The demo build adds `noindex`
+to the page and a `robots.txt` that disallows everything. Each backend must
+allow its own site origin in its CORS settings (the demo backend:
+`DEMO_ALLOWED_ORIGINS`), otherwise the browser blocks every request.
+
+Where the demo code lives: `src/features/demo/**`. Shared files only reach it
+through `isDemoMode` checks and lazy imports, so a production build drops it
+(check: `grep -r "DEMO ENVIRONMENT" dist` is empty without `VITE_DEMO_MODE`).
+
+Working on the demo UI without a demo backend: set `VITE_DEMO_MODE=true` and
+`VITE_DEMO_MOCK=true` in `.env` and run `pnpm run dev`. A fake backend answers
+the demo endpoints (dev server only; it is not part of any build). In the
+browser console: `__demoMock.delay(15000)` (slow first response),
+`__demoMock.fail('DEMO_CAPACITY_REACHED')` (next create fails),
+`__demoMock.expire()` (the sandbox ends), `__demoMock.expiresIn(240000)`.
+
+Checks of both builds: `npm run build` and `VITE_DEMO_MODE=true npm run build`.

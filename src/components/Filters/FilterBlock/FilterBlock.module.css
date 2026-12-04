@@ -10,8 +10,8 @@
 
   /* Sticky & Scrollable behavior */
   position: sticky;
-  top: 160px;
-  max-height: calc(100vh - 180px);
+  top: calc(160px + var(--demo-banner-height, 0px));
+  max-height: calc(100vh - 180px + var(--demo-banner-height, 0px));
   overflow-y: scroll; /* Force scrolling context */
   scrollbar-gutter: stable; /* Reserve space for scrollbar to prevent layout shift and ensure visibility */
 

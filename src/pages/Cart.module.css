@@ -326,7 +326,7 @@
 
 .aside {
   position: sticky;
-  top: 100px;
+  top: calc(100px + var(--demo-banner-height, 0px));
   align-self: flex-start;
 }
 
