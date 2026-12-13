@@ -1,26 +1,46 @@
 import { Link } from 'react-router-dom';
+
+import {
+  CategoryLabel,
+  formatArticleDateShort,
+  formatReadTime,
+} from '@/features/discover';
+import type { Article } from '@/features/discover';
+
 import styles from './CardRelatedLead.module.css';
 
-const CardRelatedLead = () => {
+interface CardRelatedLeadProps {
+  article: Article;
+}
+
+// First card of the Home "Related products" slider: a teaser of an article,
+// styled like the Discover cards but at the slider's fixed size.
+const CardRelatedLead = ({ article }: CardRelatedLeadProps) => {
   return (
-    <Link to='/accessories' className={styles.leadCard}>
+    <Link to={`/discover/${article.slug}`} className={styles.leadCard}>
       <div className={styles.imageWrapper}>
-        <img src='/images/AccessoriesCard.webp' alt='Alcohol Accessories' />
+        <img
+          src={article.hero.src}
+          alt={article.hero.alt}
+          width={1376}
+          height={768}
+          loading='lazy'
+        />
       </div>
       <div className={styles.content}>
-        <h3 className={styles.title}>
-          Style in the Details: Alcohol Accessories That Set the Mood
-        </h3>
-        <p className={styles.description}>
-          In the world of aesthetics, it's not just the taste of the drink that
-          matters — it's also how it's served. Bar accessories are more than
-          just tools; they are the elements that turn an ordinary evening into a
-          stylish ritual...
-        </p>
-        <div className={styles.readMoreBlock}>
-          <button className={styles.readMoreBtn} tabIndex={-1}>
-            Read more...
-          </button>
+        <div className={styles.meta}>
+          <CategoryLabel category={article.category} />
+          <span className={styles.muted}>
+            {formatReadTime(article.readMinutes)}
+          </span>
+        </div>
+        <h3 className={styles.title}>{article.title}</h3>
+        <p className={styles.description}>{article.standfirst}</p>
+        <div className={styles.footer}>
+          <span className={styles.muted}>
+            {formatArticleDateShort(article.publishedAt)}
+          </span>
+          <span className={styles.readMore}>Read more →</span>
         </div>
       </div>
     </Link>

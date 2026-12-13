@@ -1,1 +1,0 @@
-export { CardDiscover } from './CardDiscover';

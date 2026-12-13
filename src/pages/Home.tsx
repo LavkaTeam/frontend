@@ -1,13 +1,13 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { discoverCards } from '@/data/discoverData';
 import { useSearchProducts } from '@/hooks/useSearchProducts';
+import { useProductsBySku } from '@/hooks/useProductsBySku';
+import { DiscoverHomeSection, getArticleBySlug } from '@/features/discover';
 
 import { HeaderMenu } from '../components/HeaderMenu';
 import { HeroSection } from '../components/HeroSection';
 import { CardSection } from '@/components/CardSection';
-import { CardDiscover } from '@/components/CardDiscover';
 import { CardProduct } from '@/components/CardProduct';
 import { CardProductSkeleton } from '@/components/CardProduct';
 import { Pagination } from '@/components/Pagination';
@@ -37,6 +37,9 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return shuffled;
 };
 
+const RELATED_ARTICLE_SLUG = 'bar-basics-style-in-the-details';
+const relatedArticle = getArticleBySlug(RELATED_ARTICLE_SLUG);
+
 const Home = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [isTopSelectPageLoading, setIsTopSelectPageLoading] = useState(false);
@@ -49,21 +52,13 @@ const Home = () => {
       { skipFilters: true },
     );
 
-  const { products: rawRelatedProducts, isLoading: isRelatedLoading } =
-    useSearchProducts(
-      {
-        mainCategory: 'RELATED_PRODUCTS',
-      },
-      { skipFilters: true },
-    );
+  // "Related products" shows the products of the Bar basics article.
+  const { products: relatedProducts, isLoading: isRelatedLoading } =
+    useProductsBySku(relatedArticle?.products.map((item) => item.sku) ?? []);
 
   const bestsellers = useMemo(
     () => shuffleArray(rawBestsellers),
     [rawBestsellers],
-  );
-  const relatedProducts = useMemo(
-    () => shuffleArray(rawRelatedProducts),
-    [rawRelatedProducts],
   );
 
   const {
@@ -141,22 +136,22 @@ const Home = () => {
           )}
         </PageSection>
 
-        <PageSection title='Discover'>
-          <CardSection cards={discoverCards} CardComponent={CardDiscover} />
-        </PageSection>
+        <DiscoverHomeSection />
 
-        <PageSection title='Related products'>
-          {isRelatedLoading ? (
-            renderSkeletons(4, true)
-          ) : (
-            <CardSection
-              cards={relatedProducts}
-              CardComponent={CardProduct}
-              withSlider={relatedProducts.length > 4}
-              leadCard={<CardRelatedLead />}
-            />
-          )}
-        </PageSection>
+        {relatedArticle && (isRelatedLoading || relatedProducts.length > 0) ? (
+          <PageSection title='Related products'>
+            {isRelatedLoading ? (
+              renderSkeletons(4, true)
+            ) : (
+              <CardSection
+                cards={relatedProducts}
+                CardComponent={CardProduct}
+                withSlider={relatedProducts.length > 2}
+                leadCard={<CardRelatedLead article={relatedArticle} />}
+              />
+            )}
+          </PageSection>
+        ) : null}
 
         <Divider />
         <Space height='48px' />
