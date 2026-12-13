@@ -25,6 +25,32 @@ const Product = lazy(() => import('@/pages/Product'));
 const Products = lazy(() => import('@/pages/Products'));
 const SellerProductsPublic = lazy(() => import('@/pages/SellerProductsPublic'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
+const Discover = lazy(() => import('@/pages/Discover'));
+const DiscoverArticle = lazy(() => import('@/pages/DiscoverArticle'));
+const StaticPagePlaceholder = lazy(() =>
+  import('@/pages/StaticPagePlaceholder').then((module) => ({
+    default: module.StaticPagePlaceholder,
+  })),
+);
+
+// Informational pages whose design and copy are not ready: title-only
+// placeholders so that no footer link is dead.
+const placeholderPages = [
+  { path: '/about', title: 'About us' },
+  { path: '/become-a-seller', title: 'How to Become a Seller' },
+  { path: '/seller-rules', title: 'Rules for Sellers' },
+  { path: '/faq', title: 'FAQ' },
+  { path: '/support', title: 'Support Center' },
+  { path: '/privacy-policy', title: 'Privacy Policy' },
+  { path: '/terms', title: 'Terms of Use' },
+].map(({ path, title }) => ({
+  path,
+  element: (
+    <Suspense fallback={<Loader />}>
+      <StaticPagePlaceholder title={title} />
+    </Suspense>
+  ),
+}));
 
 // Admin panel (role ADMIN only).
 const AdminLayout = lazy(() => import('@/features/admin/shell/AdminLayout'));
@@ -292,6 +318,23 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path: '/discover',
+        element: (
+          <Suspense fallback={<Loader />}>
+            <Discover />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/discover/:slug',
+        element: (
+          <Suspense fallback={<Loader />}>
+            <DiscoverArticle />
+          </Suspense>
+        ),
+      },
+      ...placeholderPages,
       ...demoRoutes,
       ...devRoutes,
       {
