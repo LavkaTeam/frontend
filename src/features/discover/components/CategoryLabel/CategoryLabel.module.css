@@ -1,0 +1,23 @@
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.uppercase {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.menuIdeas {
+  color: var(--color-brand-burgundy);
+}
+
+/* Darker than --color-green so the 12px text keeps AA contrast on white. */
+.zeroProof {
+  color: #386a18;
+}
+
+.barware {
+  color: var(--color-brand-dark-burgundy);
+}

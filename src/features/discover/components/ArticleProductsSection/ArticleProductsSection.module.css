@@ -1,0 +1,9 @@
+.section {
+  scroll-margin-top: 96px;
+}
+
+.skeletons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}

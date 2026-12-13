@@ -1,0 +1,1 @@
+export { ArticleProductsAside } from './ArticleProductsAside';
