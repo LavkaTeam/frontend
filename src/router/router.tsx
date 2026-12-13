@@ -36,7 +36,6 @@ const StaticPagePlaceholder = lazy(() =>
 // Informational pages whose design and copy are not ready: title-only
 // placeholders so that no footer link is dead.
 const placeholderPages = [
-  { path: '/about', title: 'About us' },
   { path: '/become-a-seller', title: 'How to Become a Seller' },
   { path: '/seller-rules', title: 'Rules for Sellers' },
   { path: '/faq', title: 'FAQ' },

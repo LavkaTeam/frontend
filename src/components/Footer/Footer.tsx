@@ -17,13 +17,23 @@ const DemoFooterNote = isDemoMode
 // unset hides the link; the demo build has its own banner and never shows it.
 const demoUrl = isDemoMode ? undefined : import.meta.env.VITE_DEMO_URL;
 
+// The landing page hosts "About us"; until it exists the link goes home.
+const landingUrl = import.meta.env.VITE_LANDING_URL?.trim();
+
 const SUPPORT_EMAIL = 'support@b2bar.tech';
 
-const columns = [
+interface FooterLink {
+  label: string;
+  to: string;
+  /** Address outside the app; used instead of `to` when set. */
+  href?: string;
+}
+
+const columns: { label: string; links: FooterLink[] }[] = [
   {
     label: 'Company',
     links: [
-      { label: 'About us', to: '/about' },
+      { label: 'About us', to: '/', href: landingUrl },
       { label: 'Discover', to: '/discover' },
     ],
   },
@@ -64,10 +74,16 @@ const Footer = () => {
                 <nav key={column.label} aria-label={column.label}>
                   <ul className={styles.linkBlock}>
                     {column.links.map((link) => (
-                      <li key={link.to}>
-                        <Link to={link.to} className={styles.link}>
-                          {link.label}
-                        </Link>
+                      <li key={link.label}>
+                        {link.href ? (
+                          <a href={link.href} className={styles.link}>
+                            {link.label}
+                          </a>
+                        ) : (
+                          <Link to={link.to} className={styles.link}>
+                            {link.label}
+                          </Link>
+                        )}
                       </li>
                     ))}
                   </ul>
