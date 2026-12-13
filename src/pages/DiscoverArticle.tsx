@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 import { HeaderMenu } from '@/components/HeaderMenu';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -40,13 +40,18 @@ const ArticleView = ({ article }: { article: Article }) => {
       <HeaderMenu />
       <div className='container'>
         <div className={styles.page}>
-          <Breadcrumbs
-            items={[
-              { label: 'Home', to: '/' },
-              { label: 'Discover', to: '/discover' },
-              { label: article.title },
-            ]}
-          />
+          <div className={styles.nav}>
+            <Link to='/discover' className={styles.back}>
+              <span aria-hidden='true'>←</span> Back to Discover
+            </Link>
+            <Breadcrumbs
+              items={[
+                { label: 'Home', to: '/' },
+                { label: 'Discover', to: '/discover' },
+                { label: article.title },
+              ]}
+            />
+          </div>
 
           <ArticleContent
             article={article}

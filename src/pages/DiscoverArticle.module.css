@@ -4,3 +4,22 @@
   gap: 32px;
   padding: 24px 0 80px;
 }
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.back {
+  color: var(--color-gray-700);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: color 0.3s ease;
+}
+
+.back:hover {
+  color: var(--color-brand-burgundy);
+}
