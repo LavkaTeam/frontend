@@ -1,0 +1,1 @@
+export { InfoContents } from './InfoContents';

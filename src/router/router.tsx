@@ -5,6 +5,12 @@ import { lazy, Suspense, type ReactElement } from 'react';
 import { LoginToDemo } from './LoginToDemo';
 import { ProtectedRoute } from './ProtectedRoute';
 import { isDemoMode } from '@/features/demo/config';
+import {
+  becomeSellerPage,
+  privacyPage,
+  sellerRulesPage,
+  termsPage,
+} from '@/features/info/content/staticPages';
 
 const Home = lazy(() => import('@/pages/Home'));
 const Register = lazy(() => import('@/pages/Register'));
@@ -27,26 +33,25 @@ const SellerProductsPublic = lazy(() => import('@/pages/SellerProductsPublic'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const Discover = lazy(() => import('@/pages/Discover'));
 const DiscoverArticle = lazy(() => import('@/pages/DiscoverArticle'));
+const Faq = lazy(() => import('@/pages/Faq'));
+const InfoDocument = lazy(() => import('@/pages/InfoDocument'));
 const StaticPagePlaceholder = lazy(() =>
   import('@/pages/StaticPagePlaceholder').then((module) => ({
     default: module.StaticPagePlaceholder,
   })),
 );
 
-// Informational pages whose design and copy are not ready: title-only
-// placeholders so that no footer link is dead.
-const placeholderPages = [
-  { path: '/become-a-seller', title: 'How to Become a Seller' },
-  { path: '/seller-rules', title: 'Rules for Sellers' },
-  { path: '/faq', title: 'FAQ' },
-  { path: '/support', title: 'Support Center' },
-  { path: '/privacy-policy', title: 'Privacy Policy' },
-  { path: '/terms', title: 'Terms of Use' },
-].map(({ path, title }) => ({
-  path,
+// Informational pages that share the "document" template.
+const documentPages = [
+  becomeSellerPage,
+  sellerRulesPage,
+  privacyPage,
+  termsPage,
+].map((page) => ({
+  path: page.path,
   element: (
     <Suspense fallback={<Loader />}>
-      <StaticPagePlaceholder title={title} />
+      <InfoDocument page={page} />
     </Suspense>
   ),
 }));
@@ -60,7 +65,9 @@ const AdminUsers = lazy(() => import('@/features/admin/users/AdminUsers'));
 const AdminUserDetails = lazy(
   () => import('@/features/admin/users/AdminUserDetails'),
 );
-const AdminPayouts = lazy(() => import('@/features/admin/payouts/AdminPayouts'));
+const AdminPayouts = lazy(
+  () => import('@/features/admin/payouts/AdminPayouts'),
+);
 const AdminOrders = lazy(() => import('@/features/admin/orders/AdminOrders'));
 const AdminOrderDetails = lazy(
   () => import('@/features/admin/orders/AdminOrderDetails'),
@@ -333,7 +340,24 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
-      ...placeholderPages,
+      ...documentPages,
+      {
+        path: '/faq',
+        element: (
+          <Suspense fallback={<Loader />}>
+            <Faq />
+          </Suspense>
+        ),
+      },
+      // The Support Center form is a separate task: a title-only page until then.
+      {
+        path: '/support',
+        element: (
+          <Suspense fallback={<Loader />}>
+            <StaticPagePlaceholder title='Support Center' />
+          </Suspense>
+        ),
+      },
       ...demoRoutes,
       ...devRoutes,
       {
