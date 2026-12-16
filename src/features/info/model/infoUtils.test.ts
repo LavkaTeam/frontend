@@ -42,9 +42,10 @@ describe('info page helpers', () => {
 
   it('keeps one question open per group', () => {
     const open = initialOpenQuestions(3);
-    expect(open).toEqual([0, null, null]);
-    expect(toggleQuestion(open, 0, 2)).toEqual([2, null, null]);
-    expect(toggleQuestion(open, 1, 1)).toEqual([0, 1, null]);
-    expect(toggleQuestion(open, 0, 0)).toEqual([null, null, null]);
+    expect(open).toEqual([null, null, null]);
+    const first = toggleQuestion(open, 0, 2);
+    expect(first).toEqual([2, null, null]);
+    expect(toggleQuestion(first, 1, 1)).toEqual([2, 1, null]);
+    expect(toggleQuestion(first, 0, 2)).toEqual([null, null, null]);
   });
 });

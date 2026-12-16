@@ -11,14 +11,6 @@
   gap: 16px;
 }
 
-.headerRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 24px;
-}
-
 .headerText {
   display: flex;
   flex-direction: column;
@@ -40,10 +32,38 @@
   line-height: 28px;
 }
 
-.chips {
+.sidebar {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: calc(96px + var(--demo-banner-height, 0px));
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100vh - 112px - var(--demo-banner-height, 0px));
+  overflow-y: auto;
+}
+
+.topics,
+.help {
+  background: var(--color-primary-white);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+  padding: 24px;
+}
+
+.topicsTitle {
+  color: var(--color-gray-600);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 18px;
+  text-transform: uppercase;
 }
 
 .chip {
@@ -85,6 +105,7 @@
 }
 
 .groups {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -108,15 +129,10 @@
 }
 
 .help {
-  position: sticky;
-  top: calc(96px + var(--demo-banner-height, 0px));
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 24px;
-  background: var(--color-primary-white);
-  border: 1px solid var(--color-gray-200);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .kicker {
@@ -152,13 +168,29 @@
   line-height: 20px;
 }
 
+/* One column: topics, then the questions, then the support card. */
 @media (max-width: 1023px) {
   .columns {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    display: contents;
+  }
+
+  .topics {
+    order: -1;
+    flex-flow: row wrap;
+  }
+
+  .topicsTitle {
+    display: none;
   }
 
   .help {
-    position: static;
+    order: 1;
   }
 }
 

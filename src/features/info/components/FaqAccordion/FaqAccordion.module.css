@@ -27,10 +27,6 @@
   transition: color 0.3s ease;
 }
 
-.question[aria-expanded='true'] {
-  padding-bottom: 12px;
-}
-
 .question:hover {
   color: var(--color-brand-burgundy);
 }
@@ -75,11 +71,13 @@
   visibility: hidden;
   transition:
     grid-template-rows 0.3s ease,
+    margin-top 0.3s ease,
     visibility 0.3s;
 }
 
 .panelOpen {
   grid-template-rows: 1fr;
+  margin-top: -8px;
   visibility: visible;
 }
 

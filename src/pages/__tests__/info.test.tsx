@@ -22,12 +22,12 @@ const count = (html: string, pattern: RegExp) =>
   (html.match(pattern) ?? []).length;
 
 describe('FAQ page', () => {
-  it('opens only the first question of the first group', () => {
+  it('starts with every question closed', () => {
     const html = render(<FaqPage page={faqPage} />);
     const questions = faqPage.groups.flatMap((group) => group.items);
 
-    expect(count(html, /aria-expanded="true"/g)).toBe(1);
-    expect(count(html, /aria-expanded="false"/g)).toBe(questions.length - 1);
+    expect(count(html, /aria-expanded="true"/g)).toBe(0);
+    expect(count(html, /aria-expanded="false"/g)).toBe(questions.length);
     for (const id of ['orders-and-documents', 'account-and-security']) {
       expect(html).toContain(`href="#${id}"`);
     }

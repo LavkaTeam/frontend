@@ -51,7 +51,7 @@ const getActiveIndex = (tops: number[], offset: number, atBottom: boolean) => {
 type OpenQuestions = (number | null)[];
 
 const initialOpenQuestions = (groupCount: number): OpenQuestions =>
-  Array.from({ length: groupCount }, (_, index) => (index === 0 ? 0 : null));
+  Array.from({ length: groupCount }, () => null);
 
 const toggleQuestion = (
   open: OpenQuestions,

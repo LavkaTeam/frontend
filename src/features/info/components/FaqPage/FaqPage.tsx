@@ -35,12 +35,16 @@ const FaqPage = ({ page }: { page: FaqPageData }) => {
             <Breadcrumbs
               items={[{ label: 'Home', to: '/' }, { label: 'FAQ' }]}
             />
-            <div className={styles.headerRow}>
-              <div className={styles.headerText}>
-                <h1 className={styles.h1}>{page.title}</h1>
-                <p className={styles.lead}>{page.lead}</p>
-              </div>
-              <nav className={styles.chips} aria-label='FAQ sections'>
+            <div className={styles.headerText}>
+              <h1 className={styles.h1}>{page.title}</h1>
+              <p className={styles.lead}>{page.lead}</p>
+            </div>
+          </header>
+
+          <div className={styles.columns}>
+            <div className={styles.sidebar}>
+              <nav className={styles.topics} aria-label='FAQ sections'>
+                <p className={styles.topicsTitle}>Topics</p>
                 {page.groups.map((group, index) => (
                   <a
                     key={group.title}
@@ -58,10 +62,26 @@ const FaqPage = ({ page }: { page: FaqPageData }) => {
                   </a>
                 ))}
               </nav>
-            </div>
-          </header>
 
-          <div className={styles.columns}>
+              <aside className={styles.help}>
+                <p className={styles.kicker}>Need help?</p>
+                <h2 className={styles.helpTitle}>Contact support</h2>
+                <p className={styles.helpText}>
+                  Cannot find what you need? Reach our team at{' '}
+                  <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+                </p>
+                {page.cta?.map((action) => (
+                  <Link
+                    key={action.href}
+                    to={action.href}
+                    className={`${buttonStyles.button} ${styles.action}`}
+                  >
+                    {action.label} <span aria-hidden='true'>→</span>
+                  </Link>
+                ))}
+              </aside>
+            </div>
+
             <div className={styles.groups}>
               {page.groups.map((group, groupIndex) => (
                 <section
@@ -84,24 +104,6 @@ const FaqPage = ({ page }: { page: FaqPageData }) => {
                 </section>
               ))}
             </div>
-
-            <aside className={styles.help}>
-              <p className={styles.kicker}>Need help?</p>
-              <h2 className={styles.helpTitle}>Contact support</h2>
-              <p className={styles.helpText}>
-                Cannot find what you need? Reach our team at{' '}
-                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
-              </p>
-              {page.cta?.map((action) => (
-                <Link
-                  key={action.href}
-                  to={action.href}
-                  className={`${buttonStyles.button} ${styles.action}`}
-                >
-                  {action.label} <span aria-hidden='true'>→</span>
-                </Link>
-              ))}
-            </aside>
           </div>
         </div>
       </div>
