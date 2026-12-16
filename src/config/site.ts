@@ -56,7 +56,14 @@ const buildSiteConfig = (env: SiteEnv) => {
 
 type SiteConfig = ReturnType<typeof buildSiteConfig>;
 
-const siteConfig = buildSiteConfig(import.meta.env);
+// Read one by one: passing import.meta.env would put every variable in the bundle.
+const siteConfig = buildSiteConfig({
+  VITE_SITE_DOMAIN: import.meta.env.VITE_SITE_DOMAIN,
+  VITE_PLATFORM_URL: import.meta.env.VITE_PLATFORM_URL,
+  VITE_PROD_URL: import.meta.env.VITE_PROD_URL,
+  VITE_DEMO_URL: import.meta.env.VITE_DEMO_URL,
+  VITE_LANDING_URL: import.meta.env.VITE_LANDING_URL,
+});
 const {
   SITE_DOMAIN,
   SITE_URL,
