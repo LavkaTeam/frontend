@@ -56,14 +56,41 @@ change them and redeploy. They are public: never put secrets in `VITE_*`.
 |---|---|---|
 | `VITE_API_URL` | platform API, `<platform API host>/api` | demo API, `<demo API host>/api` |
 | `VITE_DEMO_MODE` | not set | `true` |
+| `VITE_SITE_DOMAIN` | optional, see "Changing the domain" | optional |
 | `VITE_PLATFORM_URL` | not set | address of the platform site (links "Main platform" and "Open the real platform") |
 | `VITE_DEMO_URL` | address of the demo site (footer link "Try the demo") | address of the demo site (host shown in the sketch on `/demo`) |
 
 `VITE_PROD_URL` is the old name of `VITE_PLATFORM_URL` and still works. The
-links are hidden when their variable is not set. The demo build adds `noindex`
+links are hidden when neither their variable nor `VITE_SITE_DOMAIN` is set. The demo build adds `noindex`
 to the page and a `robots.txt` that disallows everything. Each backend must
 allow its own site origin in its CORS settings (the demo backend:
 `DEMO_ALLOWED_ORIGINS`), otherwise the browser blocks every request.
+
+### Changing the domain
+
+`src/config/site.ts` is the only place in the frontend that knows the domain.
+
+| Address | Comes from `VITE_SITE_DOMAIN` | Override |
+|---|---|---|
+| support email (footer, texts, account screens) | `support@<domain>` | none |
+| platform | `https://app.<domain>` | `VITE_PLATFORM_URL` |
+| demo | `https://demo.<domain>` | `VITE_DEMO_URL` |
+| landing ("About us") | `https://<domain>` | `VITE_LANDING_URL` |
+
+Without `VITE_SITE_DOMAIN` the email and the legal texts use `b2bar.tech` and
+no address is derived. Copy in `features/info/content` uses the tokens
+`{{SUPPORT_EMAIL}}`, `{{SITE_DOMAIN}}`, `{{SITE_URL}}`, `{{PLATFORM_URL}}` and
+`{{DEMO_URL}}`.
+
+To move to another domain:
+
+1. Frontend: set `VITE_SITE_DOMAIN` on both Vercel projects, remove or update
+   the explicit `VITE_*_URL` variables, redeploy.
+2. Backend: its site domain, CORS origins and sender addresses; check SPF, DKIM
+   and DMARC for mail from the new domain.
+3. DNS: `@` (landing), `app`, `demo`, the API hosts and the `support@` mailbox.
+4. Check: verification email, support email links, footer, Privacy and Terms,
+   links between the demo and the platform.
 
 Where the demo code lives: `src/features/demo/**`. Shared files only reach it
 through `isDemoMode` checks and lazy imports, so a production build drops it
