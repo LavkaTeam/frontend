@@ -61,7 +61,17 @@
 }
 
 .buttonSecondary:hover {
-  border: 2px solid var(--color-brand-dark-burgundy);
+  border-color: var(--color-brand-dark-burgundy);
+  background-color: #fbf1f0;
+  color: var(--color-brand-dark-burgundy);
+}
+
+.buttonSecondary:disabled {
+  border-color: var(--color-brand-burgundy);
+  background-color: var(--color-primary-white);
+  color: var(--color-brand-burgundy);
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .button:disabled {
@@ -81,7 +91,9 @@
 }
 
 .buttonSecondary[aria-disabled='true']:hover {
-  border: 2px solid var(--color-brand-burgundy);
+  border-color: var(--color-brand-burgundy);
+  background-color: var(--color-primary-white);
+  color: var(--color-brand-burgundy);
 }
 
 @keyframes buttonPress {
