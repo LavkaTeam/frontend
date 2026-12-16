@@ -5,12 +5,7 @@ import { lazy, Suspense, type ReactElement } from 'react';
 import { LoginToDemo } from './LoginToDemo';
 import { ProtectedRoute } from './ProtectedRoute';
 import { isDemoMode } from '@/features/demo/config';
-import {
-  becomeSellerPage,
-  privacyPage,
-  sellerRulesPage,
-  termsPage,
-} from '@/features/info/content/staticPages';
+import type { DocumentPath } from '@/pages/InfoDocument';
 
 const Home = lazy(() => import('@/pages/Home'));
 const Register = lazy(() => import('@/pages/Register'));
@@ -42,16 +37,17 @@ const StaticPagePlaceholder = lazy(() =>
 );
 
 // Informational pages that share the "document" template.
-const documentPages = [
-  becomeSellerPage,
-  sellerRulesPage,
-  privacyPage,
-  termsPage,
-].map((page) => ({
-  path: page.path,
+const documentPaths: DocumentPath[] = [
+  '/become-a-seller',
+  '/seller-rules',
+  '/privacy-policy',
+  '/terms',
+];
+const documentPages = documentPaths.map((path) => ({
+  path,
   element: (
     <Suspense fallback={<Loader />}>
-      <InfoDocument page={page} />
+      <InfoDocument path={path} />
     </Suspense>
   ),
 }));
