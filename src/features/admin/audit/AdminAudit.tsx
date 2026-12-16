@@ -31,6 +31,15 @@ const TARGET_LABELS: Record<string, string> = {
   PAYOUT: 'Payout',
   PRODUCT: 'Product',
   ORDER: 'Order',
+  SUPPORT: 'Message',
+};
+
+// Target types with a page of their own.
+const TARGET_PATHS: Record<string, string> = {
+  USER: '/admin/users',
+  SELLER: '/admin/users',
+  ORDER: '/admin/orders',
+  SUPPORT: '/admin/feedback',
 };
 
 // "previousStatus" → "Previous status"
@@ -48,24 +57,16 @@ const formatDetailValue = (value: unknown) => {
 
 const Target = ({ entry }: { entry: AdminAuditEntry }) => {
   const label = entry.targetLabel || entry.targetId;
-  const opensUser =
-    entry.targetType === 'USER' || entry.targetType === 'SELLER';
+  const basePath = TARGET_PATHS[entry.targetType];
 
   return (
     <div className={styles.stack}>
       <span className={styles.muted}>
         {TARGET_LABELS[entry.targetType] || entry.targetType}
       </span>
-      {opensUser ? (
+      {basePath ? (
         <Link
-          to={`/admin/users/${entry.targetId}`}
-          className={styles.targetLink}
-        >
-          {label}
-        </Link>
-      ) : entry.targetType === 'ORDER' ? (
-        <Link
-          to={`/admin/orders/${entry.targetId}`}
+          to={`${basePath}/${entry.targetId}`}
           className={styles.targetLink}
         >
           {label}

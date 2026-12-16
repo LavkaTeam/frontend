@@ -1,0 +1,52 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-gray-600);
+  text-align: center;
+}
+
+.icon {
+  color: var(--color-green);
+}
+
+.title {
+  color: var(--color-gray-900);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  outline: none;
+}
+
+.panel strong {
+  color: var(--color-gray-900);
+  white-space: nowrap;
+}
+
+.copy {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-brand-burgundy);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.copy:focus-visible {
+  outline: 2px solid var(--color-brand-burgundy);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* The shared button styles stretch to the full width. */
+.actions .action {
+  width: auto;
+}

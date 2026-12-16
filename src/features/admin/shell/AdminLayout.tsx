@@ -78,6 +78,13 @@ const AdminLayout = () => {
         path.startsWith('/admin/products') && !isProductQueue(path, params),
     },
     {
+      tabKey: 'feedback',
+      displayName: 'Feedback',
+      badge: queues?.newFeedback,
+      to: '/admin/feedback',
+      isActive: (path) => path.startsWith('/admin/feedback'),
+    },
+    {
       tabKey: 'audit',
       displayName: 'Audit log',
       to: '/admin/audit',

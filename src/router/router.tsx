@@ -4,6 +4,7 @@ import { Loader } from '@/components/ui/Loader';
 import { lazy, Suspense, type ReactElement } from 'react';
 import { LoginToDemo } from './LoginToDemo';
 import { ProtectedRoute } from './ProtectedRoute';
+import { RouteError } from '@/pages/RouteError';
 import { isDemoMode } from '@/features/demo/config';
 import type { DocumentPath } from '@/pages/InfoDocument';
 
@@ -30,11 +31,7 @@ const Discover = lazy(() => import('@/pages/Discover'));
 const DiscoverArticle = lazy(() => import('@/pages/DiscoverArticle'));
 const Faq = lazy(() => import('@/pages/Faq'));
 const InfoDocument = lazy(() => import('@/pages/InfoDocument'));
-const StaticPagePlaceholder = lazy(() =>
-  import('@/pages/StaticPagePlaceholder').then((module) => ({
-    default: module.StaticPagePlaceholder,
-  })),
-);
+const Support = lazy(() => import('@/pages/Support'));
 
 // Informational pages that share the "document" template.
 const documentPaths: DocumentPath[] = [
@@ -72,6 +69,12 @@ const AdminProducts = lazy(
   () => import('@/features/admin/products/AdminProducts'),
 );
 const AdminAudit = lazy(() => import('@/features/admin/audit/AdminAudit'));
+const AdminFeedback = lazy(
+  () => import('@/features/admin/feedback/AdminFeedback'),
+);
+const AdminFeedbackDetails = lazy(
+  () => import('@/features/admin/feedback/AdminFeedbackDetails'),
+);
 
 // Dev-only screen previews at /dev/auth, open on localhost only.
 // `import.meta.env.DEV` is false in production builds, so there the route and
@@ -104,6 +107,7 @@ const demoRoutes = DemoLanding
   ? [
       {
         path: '/demo',
+        errorElement: <RouteError />,
         element: (
           <Suspense fallback={<Loader />}>
             <DemoLanding />
@@ -122,6 +126,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />,
+    errorElement: <RouteError />,
     children: [
       {
         index: true,
@@ -201,6 +206,8 @@ export const router = createBrowserRouter([
           { path: 'orders', element: <AdminOrders /> },
           { path: 'orders/:orderId', element: <AdminOrderDetails /> },
           { path: 'products', element: <AdminProducts /> },
+          { path: 'feedback', element: <AdminFeedback /> },
+          { path: 'feedback/:feedbackId', element: <AdminFeedbackDetails /> },
           { path: 'audit', element: <AdminAudit /> },
         ],
       },
@@ -345,12 +352,11 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
-      // The Support Center form is a separate task: a title-only page until then.
       {
         path: '/support',
         element: (
           <Suspense fallback={<Loader />}>
-            <StaticPagePlaceholder title='Support Center' />
+            <Support />
           </Suspense>
         ),
       },

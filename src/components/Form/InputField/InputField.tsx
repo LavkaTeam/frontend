@@ -25,6 +25,7 @@ const InputField = ({
   type,
   onFocus,
   onChange,
+  'aria-describedby': describedBy,
   ...rest
 }: InputFieldProps) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -60,6 +61,11 @@ const InputField = ({
           onChange={onChange}
           error={isInvalid}
           aria-invalid={isInvalid}
+          aria-describedby={
+            [describedBy, error ? `${id}-error` : '']
+              .filter(Boolean)
+              .join(' ') || undefined
+          }
         />
         {isPassword ? (
           <span
@@ -77,6 +83,7 @@ const InputField = ({
         )}
       </div>
       <p
+        id={`${id}-error`}
         className={`${styles.error} ${error ? styles.errorVisible : ''}`}
         aria-hidden={!error}
       >

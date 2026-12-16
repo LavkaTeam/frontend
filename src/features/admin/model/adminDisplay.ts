@@ -75,6 +75,7 @@ export const AUDIT_ACTION: Record<AdminAuditAction, StatusMeta> = {
   ORDER_STATUS_CHANGED: { label: 'Order status changed', tone: 'orange' },
   DOCUMENT_GENERATED: { label: 'Document generated', tone: 'gray' },
   ORDER_REFUNDED: { label: 'Order refunded', tone: 'burgundy' },
+  SUPPORT_STATUS_CHANGED: { label: 'Message status changed', tone: 'orange' },
 };
 
 export const formatDate = (value?: string) =>
