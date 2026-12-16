@@ -197,6 +197,12 @@ export const demoCopy = {
     uploads: (megabytes: number) =>
       `Demo uploads are limited to ${megabytes} MB per file.`,
     admin: 'The admin panel is not part of the demo.',
+    support: {
+      form: (hours: number) =>
+        `Demo: messages are stored for ${hours} hours and nobody reads them. No email is sent. Please don't enter personal data.`,
+      sent: (hours: number) =>
+        `Demo: the message is stored for ${hours} hours and nobody reads it.`,
+    },
   },
   footer: {
     note: 'This is a demo version of the B2Bar platform with fictional data.',
