@@ -10,9 +10,13 @@ import {
 import { DropdownField, type DropdownOption } from '@/components/ui/DropdownField';
 import { Input } from '@/components/ui/Input';
 import type { CategoryTreeItem } from '@/types/productCard';
-import type {
-  ProductFormData,
-  ProductWholesaleTierFormValue,
+import {
+  MAX_MINIMUM_ORDER_QUANTITY,
+  MAX_TAGS,
+  MAX_TAG_LENGTH,
+  PRODUCT_LIMITS,
+  type ProductFormData,
+  type ProductWholesaleTierFormValue,
 } from '@/schemas/productSchema';
 
 import styles from './ProductForm.module.css';
@@ -228,6 +232,9 @@ export const ProductForm = ({
     <div className={`${styles.formGroup} ${className || ''}`.trim()}>
       <label className={styles.label}>{label}</label>
       <Input
+        maxLength={
+          (PRODUCT_LIMITS as Partial<Record<string, number>>)[field]
+        }
         {...props}
         name={field}
         value={String(formData[field] ?? '')}
@@ -311,6 +318,7 @@ export const ProductForm = ({
           {renderField('Minimum Order Quantity', 'minimumOrderQuantity', {
             type: 'number',
             min: '1',
+            max: String(MAX_MINIMUM_ORDER_QUANTITY),
             step: '1',
             placeholder: '1',
           })}
@@ -589,6 +597,7 @@ export const ProductForm = ({
             onChange={(event) =>
               onFieldChange('description', event.target.value)
             }
+            maxLength={PRODUCT_LIMITS.description}
             className={`${styles.textarea} ${errors.description ? styles.textareaError : ''}`}
             disabled={isSubmitting}
             placeholder='Describe packaging, flavor profile, serving notes and key selling points.'
@@ -625,11 +634,12 @@ export const ProductForm = ({
               placeholder='Type a tag'
               value={tagInput}
               onChange={(event) => setTagInput(event.target.value)}
+              maxLength={MAX_TAG_LENGTH}
               onKeyDown={handleTagKeyDown}
               onBlur={() => {
                 if (tagInput.trim()) addTag(tagInput);
               }}
-              disabled={isSubmitting}
+              disabled={isSubmitting || formData.tags.length >= MAX_TAGS}
             />
 
             <button

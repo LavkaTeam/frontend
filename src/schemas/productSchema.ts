@@ -1,3 +1,4 @@
+import { isDemoMode } from '@/features/demo/config';
 import type {
   Product,
   ProductImage,
@@ -113,6 +114,22 @@ export const mapProductToFormData = (product: Product): ProductFormData => ({
   })),
 });
 
+// Limits the backend enforces. The demo has a shorter description.
+export const PRODUCT_LIMITS = {
+  name: 200,
+  description: isDemoMode ? 2000 : 5000,
+  producer: 100,
+  countryOfOrigin: 100,
+  material: 100,
+  dimensions: 100,
+  sku: 64,
+  barcode: 64,
+} as const;
+
+export const MAX_TAGS = 20;
+export const MAX_TAG_LENGTH = 50;
+export const MAX_MINIMUM_ORDER_QUANTITY = 10_000;
+
 export const validateProductForm = (formData: ProductFormData) => {
   const errors: Record<string, string> = {};
 
@@ -134,6 +151,20 @@ export const validateProductForm = (formData: ProductFormData) => {
 
   if (formData.description.trim().length < 10) {
     errors.description = 'Description must be at least 10 characters';
+  }
+
+  (
+    Object.keys(PRODUCT_LIMITS) as Array<keyof typeof PRODUCT_LIMITS>
+  ).forEach((field) => {
+    if (formData[field].trim().length > PRODUCT_LIMITS[field]) {
+      errors[field] = `Use at most ${PRODUCT_LIMITS[field]} characters`;
+    }
+  });
+
+  if (formData.tags.length > MAX_TAGS) {
+    errors.tags = `Add at most ${MAX_TAGS} tags`;
+  } else if (formData.tags.some((tag) => tag.length > MAX_TAG_LENGTH)) {
+    errors.tags = `Each tag can have at most ${MAX_TAG_LENGTH} characters`;
   }
 
   const basePrice = parseNumber(formData.price);
@@ -179,6 +210,8 @@ export const validateProductForm = (formData: ProductFormData) => {
   if (minOrderQty === null || Number.isNaN(minOrderQty) || minOrderQty < 1) {
     errors.minimumOrderQuantity =
       'Minimum order quantity must be at least 1';
+  } else if (minOrderQty > MAX_MINIMUM_ORDER_QUANTITY) {
+    errors.minimumOrderQuantity = `Minimum order quantity must be at most ${MAX_MINIMUM_ORDER_QUANTITY}`;
   }
 
   const volume = parseNumber(formData.volume);
