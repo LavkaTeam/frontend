@@ -16,6 +16,7 @@ import { useGetCart } from '@/hooks/useCartQueries';
 import {
   buildSellerCartGroups,
   formatCartWeight,
+  getCartLineIssue,
   getCartTotals,
   toCartDisplayItems,
 } from '@/features/cart/model/cartView';
@@ -51,8 +52,12 @@ const Cart = () => {
   const checkoutBlock = isAuthenticated ? getCheckoutBlock(user) : null;
 
   const localCartItems = useAppSelector((state) => state.cart);
-  const { data: remoteCart, isLoading } = useGetCart(isAuthenticated);
-  const { clearCart, getCartItemQuantity, isClearing } = useCartActions();
+  // Availability changes on the server, so a cached cart is checked again.
+  const { data: remoteCart, isLoading } = useGetCart(isAuthenticated, {
+    refetchOnMount: 'always',
+  });
+  const { clearCart, getCartItemQuantity, isClearing, removeItem } =
+    useCartActions();
 
   const showSkeletons = (isAuthenticated && isLoading) || isClearing;
 
@@ -81,6 +86,12 @@ const Cart = () => {
     remoteCart,
     localCartItems,
   );
+
+  const unavailableItems = cartItems.filter((item) => getCartLineIssue(item));
+
+  const removeUnavailableItems = async () => {
+    for (const item of unavailableItems) await removeItem(item.id);
+  };
 
   const handleCheckout = () => {
     if (isAuthenticated) {
@@ -339,6 +350,23 @@ const Cart = () => {
                           onClick={() => navigate(checkoutBlock.to)}
                         >
                           {checkoutBlock.action}
+                        </Button>
+                      </div>
+                    ) : unavailableItems.length > 0 ? (
+                      <div className={styles.guestCheckout}>
+                        <div className={styles.guestNotice} role='status'>
+                          <LockIcon />
+                          <div>
+                            <p className={styles.guestNoticeTitle}>
+                              Some products are unavailable
+                            </p>
+                            <p className={styles.guestNoticeText}>
+                              Remove them or reduce the quantity to check out.
+                            </p>
+                          </div>
+                        </div>
+                        <Button onClick={removeUnavailableItems}>
+                          Remove unavailable
                         </Button>
                       </div>
                     ) : isAuthenticated ? (

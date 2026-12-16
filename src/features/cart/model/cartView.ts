@@ -24,6 +24,8 @@ export type CartDisplayItem = {
   quantity: number;
   weight?: number;
   taxRate?: number;
+  isAvailable?: boolean;
+  availableStock?: number;
 };
 
 export type SellerCartGroup = {
@@ -75,6 +77,8 @@ export const toCartDisplayItems = (
       sellerName: item.sellerName,
       quantity: item.requestedQuantity,
       taxRate: item.taxRate,
+      isAvailable: item.isAvailable,
+      availableStock: item.availableStock,
     }));
   }
 
@@ -85,6 +89,42 @@ export const toCartDisplayItems = (
     sellerName: [item.seller?.firstName, item.seller?.lastName].filter(Boolean).join(' '),
     country: item.countryOfOrigin,
   }));
+};
+
+export type CartLineIssue = {
+  text: string;
+  /** Set when a smaller quantity would make the line orderable again. */
+  maxQuantity?: number;
+};
+
+/**
+ * Why the backend marks a line `isAvailable: false`: the product is not
+ * published, the seller is banned or there is not enough stock. Only the last
+ * one can be told apart, and only that one the buyer can fix.
+ */
+export const getCartLineIssue = (
+  item: Pick<
+    CartDisplayItem,
+    'isAvailable' | 'availableStock' | 'minimumOrderQuantity' | 'quantity'
+  >,
+): CartLineIssue | null => {
+  if (item.isAvailable !== false) return null;
+
+  const stock = item.availableStock;
+  if (
+    stock !== undefined &&
+    stock >= (item.minimumOrderQuantity || 1) &&
+    item.quantity > stock
+  ) {
+    return {
+      text: `Only ${stock} left in stock. Reduce the quantity or remove the product.`,
+      maxQuantity: stock,
+    };
+  }
+
+  return {
+    text: 'This product is no longer available. Remove it to check out.',
+  };
 };
 
 export const buildSellerCartGroups = (
