@@ -795,7 +795,7 @@ export const faqPage: FaqPageData = {
   cta: [
     {
       label: 'Contact support',
-      href: '/support',
+      href: '/support?from=/faq',
     },
   ],
 };
