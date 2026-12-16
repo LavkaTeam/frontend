@@ -230,8 +230,8 @@ The other gaps of the first round (unused `useIsDemoUser`, the upload note only 
 
 | Check | Result |
 |---|---|
-| `npm run lint` | pass |
-| `npm run test:unit` | first round: 73 of 73 (`master` has 48, so 25 were new; an earlier report said 20). After the follow-up round: **94 of 94, 15 files** |
+| `pnpm run lint` | pass |
+| `pnpm run test:unit` | first round: 73 of 73 (`master` has 48, so 25 were new; an earlier report said 20). After the follow-up round: **94 of 94, 15 files** |
 | production build | pass; 0 files in `dist` contain "DEMO ENVIRONMENT", "Explore as", "Things to try", "DEMO_SESSION_EXPIRED", "sandbox", "/demo/session" or the fake backend markers; no demo-named assets, no `robots.txt`, no `noindex` |
 | demo build | pass; the demo texts, `robots.txt` and `noindex` are there; the fake backend is not |
 | CI on PR #68 | `verify` and Vercel pass |
@@ -410,11 +410,11 @@ docker compose --profile demo up --build lavka-demo
 Frontend (in this repository):
 
 ```bash
-VITE_DEMO_MODE=true VITE_API_URL=http://localhost:8081/api npx vite --port 3100 --strictPort
+VITE_DEMO_MODE=true VITE_API_URL=http://localhost:8081/api pnpm exec vite --port 3100 --strictPort
 ```
 
 Open `http://localhost:3100`. The backend allows origins on ports 3000 and 3100. The normal site runs beside it with
-`npx vite --port 3000` and the `.env` value `VITE_API_URL=http://localhost:8080/api`.
+`pnpm exec vite --port 3000` and the `.env` value `VITE_API_URL=http://localhost:8080/api`.
 
 Without a backend, add `VITE_DEMO_MOCK=true`. In the browser console: `__demoMock.delay(15000)`,
 `__demoMock.fail('DEMO_CAPACITY_REACHED')`, `__demoMock.expire()`, `__demoMock.expiresIn(240000)`.

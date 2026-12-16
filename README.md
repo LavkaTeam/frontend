@@ -33,6 +33,7 @@ A modern and responsive React application
 ```bash
 git clone https://github.com/Lavka-Team/frontend.git
 cd frontend
+corepack enable   # once: provides the pnpm version of this project
 pnpm install
 pnpm run dev
 ```
@@ -103,4 +104,4 @@ browser console: `__demoMock.delay(15000)` (slow first response),
 `__demoMock.fail('DEMO_CAPACITY_REACHED')` (next create fails),
 `__demoMock.expire()` (the sandbox ends), `__demoMock.expiresIn(240000)`.
 
-Checks of both builds: `npm run build` and `VITE_DEMO_MODE=true npm run build`.
+Checks of both builds: `pnpm run build` and `VITE_DEMO_MODE=true pnpm run build`.
