@@ -168,12 +168,12 @@ const SellerOrderHeaderActions = ({ order }: SellerOrderHeaderActionsProps) => {
         {isRefunded
           ? 'The payment for this order was refunded.'
           : order.paymentMethod === 'CARD_ONLINE' &&
-        order.paymentStatus === 'AWAITING_PAYMENT'
-          ? 'The buyer has not completed the online payment yet.'
-          : order.paymentMethod === 'CARD_ONLINE' &&
-              order.paymentStatus === 'FAILED'
-            ? 'The buyer can retry the online payment.'
-            : `Current status: ${formatOrderStatus(order.orderStatus)}`}
+              order.paymentStatus === 'AWAITING_PAYMENT'
+            ? 'The buyer has not completed the online payment yet.'
+            : order.paymentMethod === 'CARD_ONLINE' &&
+                order.paymentStatus === 'FAILED'
+              ? 'The buyer can retry the online payment.'
+              : `Current status: ${formatOrderStatus(order.orderStatus)}`}
       </div>
     );
   }

@@ -209,10 +209,7 @@ const getFieldErrors = (error: unknown): Record<string, string> => {
           entry[0] !== 'message' &&
           typeof entry[1] === 'string',
       )
-      .map(([field, message]) => [
-        field.replace(/\[(\d+)\]/g, '.$1'),
-        message,
-      ]),
+      .map(([field, message]) => [field.replace(/\[(\d+)\]/g, '.$1'), message]),
   );
 };
 
