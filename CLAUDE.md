@@ -27,8 +27,9 @@ Vitest runs in a `node` environment; page tests render with `renderToStaticMarku
 Vite only exposes `VITE_*` variables, and they are baked into the bundle at build time (changing one needs a rebuild/redeploy; never put secrets in them). Shell variables override `.env`. See `.env.example`.
 
 - `VITE_API_URL`: backend base URL, including `/api` (falls back to the Render URL in `src/shared/api/client.ts`).
+- `VITE_SITE_DOMAIN`: the domain the support email and the platform, demo and landing addresses are derived from; `src/config/site.ts` is the only place that knows it (README, "Changing the domain"). Never hardcode the domain elsewhere.
 - `VITE_DEMO_MODE=true`: builds the demo deployment (see below).
-- `VITE_PLATFORM_URL` (old name `VITE_PROD_URL`), `VITE_DEMO_URL`: cross-links between the two deployments.
+- `VITE_PLATFORM_URL` (old name `VITE_PROD_URL`), `VITE_DEMO_URL`: cross-links between the two deployments; they override the derived addresses.
 - `VITE_DEMO_MOCK`, `VITE_DEMO_MOCK_DELAY`: fake demo backend, dev server only.
 
 The local `.env` may enable demo mode; override it on the command line to run the normal site. The backend CORS allow-list is per origin and does not include `localhost`, so a local dev server talking to a deployed backend needs a proxy or an added origin.
