@@ -57,7 +57,8 @@ const ArticleProductsAside = ({
         </div>
       )}
 
-      {sectionCount > 0 ? (
+      {/* The count is not final until every product has loaded. */}
+      {isLoading ? null : sectionCount > 0 ? (
         <a href='#article-products' className={styles.link}>
           View all {sectionCount} items below ↓
         </a>

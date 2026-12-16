@@ -68,7 +68,7 @@
 
 .aside {
   position: sticky;
-  top: 96px;
+  top: calc(96px + var(--demo-banner-height, 0px));
 }
 
 .takeaways,

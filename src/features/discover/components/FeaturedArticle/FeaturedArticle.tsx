@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-import { Button } from '@/components/ui/Button';
+import buttonStyles from '@/components/ui/Button/Button.module.css';
 
 import type { Article } from '@/features/discover/model/types';
 import {
@@ -12,8 +12,6 @@ import { CategoryLabel } from '../CategoryLabel';
 import styles from './FeaturedArticle.module.css';
 
 const FeaturedArticle = ({ article }: { article: Article }) => {
-  const navigate = useNavigate();
-
   return (
     <article className={styles.featured}>
       <img
@@ -39,9 +37,12 @@ const FeaturedArticle = ({ article }: { article: Article }) => {
         <p className={styles.standfirst}>{article.standfirst}</p>
         <div className={styles.actions}>
           <div className={styles.button}>
-            <Button onClick={() => navigate(`/discover/${article.slug}`)}>
+            <Link
+              to={`/discover/${article.slug}`}
+              className={buttonStyles.button}
+            >
               Read full guide →
-            </Button>
+            </Link>
           </div>
         </div>
       </div>

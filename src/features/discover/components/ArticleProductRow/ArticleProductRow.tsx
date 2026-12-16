@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Button } from '@/components/ui/Button';
@@ -33,6 +34,9 @@ const ArticleProductRow = ({ product }: { product: Product }) => {
   } = useCartActions();
   const { data: authenticatedUserId } = useAuthenticatedUserId();
   const { data: currentUser } = useUser();
+  // What the buyer is typing. The cart gets it on blur or Enter, so that the
+  // first digit of "12" is not clamped to the minimum on its own.
+  const [draft, setDraft] = useState<string | null>(null);
 
   const minOrder = Math.max(1, product.minimumOrderQuantity || 1);
   const quantityInCart = getCartItemQuantity(product.id);
@@ -46,11 +50,24 @@ const ArticleProductRow = ({ product }: { product: Product }) => {
   const isBusy = isRemovingItem(product.id);
   // The backend refuses a seller's own products, so the button is not offered.
   const isOwn = isOwnProductForUser(product, currentUser, authenticatedUserId);
-  const imageUrl = product.mainImage?.url;
+  const imageUrl = product.mainImage?.url ?? product.images?.[0]?.url;
+
+  const commitDraft = () => {
+    if (draft === null) return;
+    setDraft(null);
+    const parsed = parseInt(draft, 10);
+    if (Number.isNaN(parsed)) return;
+    const next = Math.min(Math.max(parsed, minOrder), maxQuantity);
+    if (next !== quantityInCart) updateQuantity(product.id, next);
+  };
 
   return (
     <div className={styles.row}>
-      <Link to={`/product/${product.id}`} className={styles.thumb}>
+      <Link
+        to={`/product/${product.id}`}
+        className={styles.thumb}
+        aria-label={product.name}
+      >
         {imageUrl ? (
           <img src={imageUrl} alt={product.name} loading='lazy' />
         ) : null}
@@ -101,17 +118,14 @@ const ArticleProductRow = ({ product }: { product: Product }) => {
                 type='number'
                 className={styles.stepperInput}
                 aria-label='Quantity'
-                value={quantityInCart}
+                value={draft ?? quantityInCart}
                 min={minOrder}
                 max={maxQuantity}
                 disabled={isBusy}
-                onChange={(event) => {
-                  const parsed = parseInt(event.target.value, 10);
-                  const next = Number.isNaN(parsed) ? minOrder : parsed;
-                  updateQuantity(
-                    product.id,
-                    Math.min(Math.max(next, minOrder), maxQuantity),
-                  );
+                onChange={(event) => setDraft(event.target.value)}
+                onBlur={commitDraft}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') event.currentTarget.blur();
                 }}
               />
               <button

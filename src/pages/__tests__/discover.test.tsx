@@ -26,8 +26,8 @@ describe('Discover page', () => {
     expect(html).toContain('All (6)');
     expect(html).toContain('Featured · Menu ideas');
     expect(html).toContain('Read full guide');
-    // The grid lists all six; the featured one is repeated there.
-    expect(countLinks(html)).toBe(6);
+    // The grid lists all six; the featured card links to the newest once more.
+    expect(countLinks(html)).toBe(7);
     expect(html).toContain('>All articles</h2>');
   });
 
