@@ -123,9 +123,10 @@ export const getLicenseFileName = (
   if (pendingFile) return pendingFile.name;
   if (!remoteUrl) return null;
 
+  // The value is not always a web link: the backend returns private://<name>.
+  const path = remoteUrl.replace(/^[a-z]+:\/\//i, '').split(/[?#]/)[0];
   try {
-    const pathname = new URL(remoteUrl).pathname;
-    return decodeURIComponent(pathname.split('/').pop() || 'license-file');
+    return decodeURIComponent(path.split('/').pop() || 'license-file');
   } catch {
     return 'license-file';
   }
