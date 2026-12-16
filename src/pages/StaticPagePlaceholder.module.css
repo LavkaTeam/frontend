@@ -1,0 +1,8 @@
+.title {
+  padding: 64px 0 120px;
+  color: var(--color-gray-900);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 44px;
+}

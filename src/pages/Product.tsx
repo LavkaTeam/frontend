@@ -18,6 +18,7 @@ import { SubHeading } from '@/components/ui/SubHeading';
 import { Button } from '@/components/ui/Button';
 import { ShoppingCart } from '@/components/ShoppingCart';
 import { CardSection } from '@/components/CardSection';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { CardProduct } from '@/components/CardProduct';
 import { CardProductSkeleton } from '@/components/CardProduct';
 import { OutlineHeart, SolidHeart } from '@/components/ui/icons/Heart';
@@ -385,27 +386,20 @@ const Product = () => {
       </div>
 
       <div className={styles.pageTop}>
-        <div className={styles.breadcrumbs}>
-          <Link to='/products' className={styles.breadcrumbLink}>
-            Catalog
-          </Link>
-          <span className={styles.breadcrumbSeparator}>&gt;</span>
-          <Link
-            to={`/products?category=${product.category}`}
-            className={styles.breadcrumbLink}
-          >
-            {formatProductEnumLabel(product.category)}
-          </Link>
-          <span className={styles.breadcrumbSeparator}>&gt;</span>
-          <Link
-            to={`/products?category=${product.category}&subcategory=${product.subcategory}`}
-            className={styles.breadcrumbLink}
-          >
-            {formatProductEnumLabel(product.subcategory)}
-          </Link>
-          <span className={styles.breadcrumbSeparator}>&gt;</span>
-          <span className={styles.breadcrumbCurrent}>{product.name}</span>
-        </div>
+        <Breadcrumbs
+          items={[
+            { label: 'Catalog', to: '/products' },
+            {
+              label: formatProductEnumLabel(product.category),
+              to: `/products?category=${product.category}`,
+            },
+            {
+              label: formatProductEnumLabel(product.subcategory),
+              to: `/products?category=${product.category}&subcategory=${product.subcategory}`,
+            },
+            { label: product.name },
+          ]}
+        />
       </div>
 
       <div className={styles.productPage}>

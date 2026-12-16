@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly VITE_PROD_URL?: string;
   // Production only, optional: shows a "Try the demo" link.
   readonly VITE_DEMO_URL?: string;
+  readonly VITE_LANDING_URL?: string;
   // Dev only: 'true' serves the demo endpoints from a fake backend.
   readonly VITE_DEMO_MOCK?: string;
   // Dev only: delay of the fake backend in milliseconds.

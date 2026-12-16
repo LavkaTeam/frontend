@@ -1,0 +1,1 @@
+export { ArticleProductsSection } from './ArticleProductsSection';

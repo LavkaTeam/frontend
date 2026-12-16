@@ -1,0 +1,213 @@
+.row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.thumb {
+  display: block;
+  width: 80px;
+  height: 80px;
+  padding: 7px;
+  background: var(--color-primary-white);
+  border: 1px solid var(--color-gray-200);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.topLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.inStock {
+  color: #386a18;
+  font-weight: 500;
+}
+
+.sku {
+  color: var(--color-gray-600);
+}
+
+.name {
+  color: var(--color-gray-900);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-decoration: none;
+}
+
+.name {
+  transition: color 0.3s ease;
+}
+
+.name:hover {
+  color: var(--color-brand-burgundy);
+}
+
+.spec {
+  color: var(--color-gray-600);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.buy {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.priceBlock {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.priceLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+
+.addButton {
+  flex: none;
+  width: 160px;
+}
+
+.addButton > * {
+  width: 100%;
+}
+
+.cartRow {
+  display: grid;
+  flex: none;
+  /* Fixed unit and total columns keep the stepper still while the sums
+     change, like the cart row on the product page. */
+  grid-template-columns: 52px auto minmax(64px, auto);
+  align-items: center;
+  column-gap: 8px;
+  height: 44px;
+}
+
+.unitPrice {
+  white-space: nowrap;
+  color: var(--color-gray-600);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.from {
+  color: var(--color-gray-500);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.price {
+  color: var(--color-brand-burgundy);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.oldPrice {
+  color: var(--color-gray-500);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.totalPrice {
+  white-space: nowrap;
+  color: var(--color-brand-burgundy);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.min {
+  white-space: nowrap;
+  color: var(--color-gray-600);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.addButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  border: 1px solid var(--color-gray-400);
+  border-radius: 4px;
+  background: var(--color-primary-white);
+}
+
+.stepperButton {
+  padding: 0 10px;
+  background: none;
+  border: none;
+  color: var(--color-gray-800);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.stepperButton:hover {
+  color: var(--color-brand-burgundy);
+}
+
+.stepperButton:disabled {
+  color: var(--color-gray-400);
+  cursor: not-allowed;
+}
+
+.stepperInput {
+  width: 34px;
+  background: transparent;
+  border: none;
+  color: var(--color-gray-800);
+  font-size: 16px;
+  line-height: 16px;
+  text-align: center;
+  outline: none;
+}
+
+.stepperInput::-webkit-outer-spin-button,
+.stepperInput::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}

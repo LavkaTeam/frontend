@@ -1,0 +1,9 @@
+.link {
+  color: var(--color-brand-burgundy);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.link:hover {
+  color: var(--color-brand-dark-burgundy);
+}

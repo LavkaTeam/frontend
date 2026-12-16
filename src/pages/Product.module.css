@@ -2,34 +2,6 @@
   margin-top: 32px;
 }
 
-.breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 400;
-  flex-wrap: wrap;
-}
-
-.breadcrumbLink {
-  color: var(--color-gray-600);
-  font-weight: 400;
-}
-
-.breadcrumbLink:hover {
-  color: var(--color-brand-burgundy);
-}
-
-.breadcrumbSeparator {
-  color: var(--color-gray-500);
-  font-size: 12px;
-}
-
-.breadcrumbCurrent {
-  color: var(--color-gray-900);
-  font-weight: 700;
-}
-
 .productPage {
   margin-top: 24px;
   display: flex;

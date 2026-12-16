@@ -1,0 +1,155 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px 0 80px;
+}
+
+.header,
+.body {
+  background: var(--color-primary-white);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px;
+}
+
+.updated {
+  color: var(--color-gray-600);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.h1 {
+  color: var(--color-gray-900);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 44px;
+}
+
+.lead {
+  max-width: 768px;
+  color: var(--color-gray-600);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* The shared button styles stretch to the full width. */
+.actions .action {
+  width: auto;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+  padding: 40px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  outline: none;
+  scroll-margin-top: calc(96px + var(--demo-banner-height, 0px));
+  color: var(--color-gray-600);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.section + .section {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.h2 {
+  color: var(--color-gray-900);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 32px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.steps {
+  border-top: 1px solid var(--color-gray-200);
+  border-bottom: 1px solid var(--color-gray-200);
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  counter-increment: step;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--color-brand-burgundy);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1023px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    gap: 24px;
+    padding-top: 24px;
+  }
+
+  .header,
+  .body {
+    padding: 24px;
+  }
+
+  .h1 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+}
