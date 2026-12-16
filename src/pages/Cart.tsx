@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CartProduct, CartProductSkeleton } from '@/components/CartProduct';
 import { HeadingH3 } from '@/components/ui/HeadingH3';
@@ -89,8 +90,16 @@ const Cart = () => {
 
   const unavailableItems = cartItems.filter((item) => getCartLineIssue(item));
 
-  const removeUnavailableItems = async () => {
-    for (const item of unavailableItems) await removeItem(item.id);
+  // A line that only has too many units stays: the buyer can reduce it.
+  const goneItems = unavailableItems.filter(
+    (item) => getCartLineIssue(item)?.maxQuantity === undefined,
+  );
+  const [isRemovingGone, setIsRemovingGone] = useState(false);
+
+  const removeGoneItems = async () => {
+    setIsRemovingGone(true);
+    for (const item of goneItems) await removeItem(item.id);
+    setIsRemovingGone(false);
   };
 
   const handleCheckout = () => {
@@ -365,9 +374,15 @@ const Cart = () => {
                             </p>
                           </div>
                         </div>
-                        <Button onClick={removeUnavailableItems}>
-                          Remove unavailable
-                        </Button>
+                        {goneItems.length > 0 ? (
+                          <Button
+                            onClick={removeGoneItems}
+                            isLoading={isRemovingGone}
+                            disabled={isRemovingGone}
+                          >
+                            Remove unavailable
+                          </Button>
+                        ) : null}
                       </div>
                     ) : isAuthenticated ? (
                       <div className={styles.checkoutButton}>

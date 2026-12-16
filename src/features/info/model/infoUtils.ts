@@ -3,10 +3,10 @@ import { SUPPORT_EMAIL, fillSiteTokens } from '@/config/site';
 const escapeRegExp = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// The only markup in the page copy: [text](/path) and [text](mailto:…) links,
+// The only markup in the page copy: [text](/path), [text](mailto:…) and [text](https://…) links,
 // and the support email on its own.
 const LINK_PATTERN = new RegExp(
-  `\\[([^\\]]+)\\]\\(((?:/|mailto:)[^)\\s]*)\\)|(${escapeRegExp(SUPPORT_EMAIL)})`,
+  `\\[([^\\]]+)\\]\\(((?:/|mailto:|https://)[^)\\s]*)\\)|(${escapeRegExp(SUPPORT_EMAIL)})`,
   'g',
 );
 

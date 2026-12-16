@@ -26,8 +26,9 @@ const normalizeDomain = (value?: string) =>
     ?.trim()
     .toLowerCase()
     .replace(/^[a-z]+:\/\//, '')
-    .split(/[/?#]/)[0]
-    .replace(/^www\./, '') || undefined;
+    .split(/[/?#:]/)[0]
+    .replace(/^www\./, '')
+    .replace(/\.+$/, '') || undefined;
 
 const normalizeUrl = (value?: string) =>
   value?.trim().replace(/\/+$/, '') || undefined;

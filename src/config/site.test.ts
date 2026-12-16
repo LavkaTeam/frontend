@@ -19,6 +19,8 @@ describe('buildSiteConfig', () => {
       'https://example.com/',
       'www.example.com',
       '  HTTPS://WWW.Example.com/path ',
+      'example.com:443',
+      'example.com.',
     ]) {
       expect(buildSiteConfig({ VITE_SITE_DOMAIN: written }).SITE_DOMAIN).toBe(
         'example.com',
