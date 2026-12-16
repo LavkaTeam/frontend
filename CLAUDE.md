@@ -41,8 +41,8 @@ The local `.env` may enable demo mode; override it on the command line to run th
 **Styling:** the repo rules (`.cursorrules`, `AGENTS.md`) say to use Tailwind, but Tailwind is **not installed**. The code uses CSS Modules (`*.module.css`) with a global `src/index.css`. Follow the existing CSS Modules pattern. The other rules in `.cursorrules` do apply: Conventional Commits, PR template (What / Why / How to test), no `any`, arrow-function components, named exports at the end of the file, no inline styles.
 
 **Layout of `src/`:**
-- `pages/`: route-level components, each lazy-loaded in `router/router.tsx`. `/support` is still `StaticPagePlaceholder`.
-- `features/<name>/`: larger domains with their own model, components and tests: `account` (buyer / seller / profile / orders), `admin`, `cart`, `catalog`, `checkout`, `demo`, `discover` (articles), `info` (FAQ, seller guide and rules, privacy, terms). The texts of the last two live in their `content/*.ts` files.
+- `pages/`: route-level components, each lazy-loaded in `router/router.tsx`.
+- `features/<name>/`: larger domains with their own model, components and tests: `account` (buyer / seller / profile / orders), `admin`, `cart`, `catalog`, `checkout`, `demo`, `discover` (articles), `info` (FAQ, seller guide and rules, privacy, terms), `support` (the Support Center form at `/support`; messages are read in `features/admin/feedback`, contract in the backend `docs/10-support-feedback.md`). The texts of `discover` and `info` live in their `content/*.ts` files.
 - `api/`: one file per backend area. All of them call `fetchData` from `api/fetchData.ts`, which re-exports the single HTTP client in `shared/api/client.ts`. No raw `fetch` in components.
 - `store/`: Redux slices for cart, favorites, search history and viewing history, saved to `localStorage`. Server data goes through TanStack Query, not Redux.
 - `components/` (feature-level) and `components/ui/` (atomic).
