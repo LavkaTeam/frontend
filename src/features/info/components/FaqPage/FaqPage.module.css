@@ -51,13 +51,12 @@
 }
 
 .topics {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px;
+  padding: 20px;
 }
 
 .topicsTitle {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-gray-200);
   color: var(--color-gray-600);
   font-size: 12px;
   font-weight: 600;
@@ -66,35 +65,37 @@
   text-transform: uppercase;
 }
 
-.chip {
-  padding: 8px 16px;
-  background: var(--color-primary-white);
-  border: 1px solid var(--color-gray-300);
-  border-radius: 8px;
-  color: var(--color-gray-700);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
+.topicList {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+
+/* A quiet list on a thin rail; the current topic lights its part of it. */
+.topic {
+  padding: 8px 14px;
+  border-left: 2px solid var(--color-gray-200);
+  color: var(--color-gray-600);
+  font-size: 15px;
+  line-height: 22px;
   transition:
-    background-color 0.3s ease,
     border-color 0.3s ease,
     color 0.3s ease;
 }
 
-.chip:hover {
-  border-color: var(--color-brand-burgundy);
+.topic:hover {
   color: var(--color-brand-burgundy);
 }
 
-.chip:focus-visible {
+.topic:focus-visible {
   outline: 2px solid var(--color-brand-burgundy);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
-.chip[aria-current] {
-  background: var(--color-brand-burgundy);
-  border-color: var(--color-brand-burgundy);
-  color: var(--color-primary-white);
+.topic[aria-current] {
+  border-left-color: var(--color-brand-burgundy);
+  color: var(--color-brand-burgundy);
+  font-weight: 600;
 }
 
 .columns {
@@ -182,11 +183,32 @@
 
   .topics {
     order: -1;
-    flex-flow: row wrap;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
   }
 
   .topicsTitle {
     display: none;
+  }
+
+  .topicList {
+    flex-flow: row wrap;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .topic {
+    padding: 8px 14px;
+    background: var(--color-primary-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .topic[aria-current] {
+    border-color: var(--color-brand-burgundy);
   }
 
   .help {

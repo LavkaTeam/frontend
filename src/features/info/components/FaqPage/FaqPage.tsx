@@ -45,22 +45,24 @@ const FaqPage = ({ page }: { page: FaqPageData }) => {
             <div className={styles.sidebar}>
               <nav className={styles.topics} aria-label='FAQ sections'>
                 <p className={styles.topicsTitle}>Topics</p>
-                {page.groups.map((group, index) => (
-                  <a
-                    key={group.title}
-                    href={`#${ids[index]}`}
-                    className={styles.chip}
-                    aria-current={
-                      ids[index] === activeId ? 'location' : undefined
-                    }
-                    onClick={(event) => {
-                      event.preventDefault();
-                      goTo(ids[index]);
-                    }}
-                  >
-                    {group.title}
-                  </a>
-                ))}
+                <div className={styles.topicList}>
+                  {page.groups.map((group, index) => (
+                    <a
+                      key={group.title}
+                      href={`#${ids[index]}`}
+                      className={styles.topic}
+                      aria-current={
+                        ids[index] === activeId ? 'location' : undefined
+                      }
+                      onClick={(event) => {
+                        event.preventDefault();
+                        goTo(ids[index]);
+                      }}
+                    >
+                      {group.title}
+                    </a>
+                  ))}
+                </div>
               </nav>
 
               <aside className={styles.help}>
