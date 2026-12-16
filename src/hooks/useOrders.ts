@@ -105,7 +105,8 @@ export const useUpdateOrderStatus = (orderId: string) => {
   return useMutation({
     mutationFn: (data: UpdateOrderStatusRequestDto) =>
       updateOrderStatus(orderId, data),
-    onSuccess: async () => {
+    // Also after an error: a 409 means the order changed meanwhile.
+    onSettled: async () => {
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: ['orders', 'documents', orderId],
@@ -129,7 +130,8 @@ export const useCompleteSellerOrder = (orderId: string) => {
 
   return useMutation({
     mutationFn: () => completeSellerOrder(orderId),
-    onSuccess: async () => {
+    // Also after an error: a 409 means the order changed meanwhile.
+    onSettled: async () => {
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: ['orders', 'documents', orderId],
