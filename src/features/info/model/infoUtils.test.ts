@@ -49,3 +49,14 @@ describe('info page helpers', () => {
     expect(toggleQuestion(first, 0, 2)).toEqual([null, null, null]);
   });
 });
+
+describe('splitLinks with site tokens', () => {
+  it('fills tokens before reading the links', () => {
+    expect(
+      splitLinks('[Write to us](mailto:{{SUPPORT_EMAIL}}) at {{SITE_DOMAIN}}'),
+    ).toEqual([
+      { text: 'Write to us', href: 'mailto:support@b2bar.tech' },
+      { text: ' at b2bar.tech' },
+    ]);
+  });
+});

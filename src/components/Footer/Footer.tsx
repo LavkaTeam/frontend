@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from '../Logo';
 
+import { DEMO_URL, LANDING_URL, SUPPORT_EMAIL } from '@/config/site';
 import { isDemoMode } from '@/features/demo/config';
 
 import styles from './Footer.module.css';
@@ -13,14 +14,9 @@ const DemoFooterNote = isDemoMode
     )
   : null;
 
-// Production only, optional: where the demo lives (VITE_DEMO_URL). Empty or
-// unset hides the link; the demo build has its own banner and never shows it.
-const demoUrl = isDemoMode ? undefined : import.meta.env.VITE_DEMO_URL;
-
-// The landing page hosts "About us"; until it exists the link goes home.
-const landingUrl = import.meta.env.VITE_LANDING_URL?.trim();
-
-const SUPPORT_EMAIL = 'support@b2bar.tech';
+// Production only: where the demo lives. Without an address the link is hidden;
+// the demo build has its own banner and never shows it.
+const demoUrl = isDemoMode ? undefined : DEMO_URL;
 
 interface FooterLink {
   label: string;
@@ -33,7 +29,8 @@ const columns: { label: string; links: FooterLink[] }[] = [
   {
     label: 'Company',
     links: [
-      { label: 'About us', to: '/', href: landingUrl },
+      // The landing page hosts "About us"; until it exists the link goes home.
+      { label: 'About us', to: '/', href: LANDING_URL },
       { label: 'Discover', to: '/discover' },
     ],
   },

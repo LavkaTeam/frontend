@@ -165,7 +165,7 @@ export const becomeSellerPage: DocumentPageData = {
     {
       h2: 'Before you start',
       paragraphs: [
-        'Read the [Rules for Sellers](/seller-rules) so that you know what is expected. If you still have questions, check the [FAQ](/faq) or contact us through the [Support Center](/support). You can also write to support@b2bar.tech.',
+        'Read the [Rules for Sellers](/seller-rules) so that you know what is expected. If you still have questions, check the [FAQ](/faq) or contact us through the [Support Center](/support). You can also write to {{SUPPORT_EMAIL}}.',
       ],
     },
   ],
@@ -315,7 +315,7 @@ export const sellerRulesPage: DocumentPageData = {
     {
       h2: 'Questions',
       paragraphs: [
-        'Check the [FAQ](/faq), read [How to Become a Seller](/become-a-seller), or contact us through the [Support Center](/support). You can also write to support@b2bar.tech.',
+        'Check the [FAQ](/faq), read [How to Become a Seller](/become-a-seller), or contact us through the [Support Center](/support). You can also write to {{SUPPORT_EMAIL}}.',
       ],
     },
   ],
@@ -342,7 +342,7 @@ export const privacyPage: DocumentPageData = {
     {
       h2: '2. Who is responsible for your data',
       paragraphs: [
-        'In this policy, we, us and B2bar mean the operator of the service at b2bar.tech. We are responsible for the personal data we collect for the purposes described here. You can reach us at support@b2bar.tech.',
+        'In this policy, we, us and B2bar mean the operator of the service at {{SITE_DOMAIN}}. We are responsible for the personal data we collect for the purposes described here. You can reach us at {{SUPPORT_EMAIL}}.',
       ],
     },
     {
@@ -433,7 +433,7 @@ export const privacyPage: DocumentPageData = {
     {
       h2: '12. How to use your rights',
       paragraphs: [
-        'You can view and update your profile and company details in your account. There is no self-service deletion or export yet. For those requests, and for any other request, write to support@b2bar.tech from the email address of your account, so that we can confirm that the request is yours. We will handle it as soon as we can. Some data we must keep for legal or accounting reasons, and we will explain if that applies.',
+        'You can view and update your profile and company details in your account. There is no self-service deletion or export yet. For those requests, and for any other request, write to {{SUPPORT_EMAIL}} from the email address of your account, so that we can confirm that the request is yours. We will handle it as soon as we can. Some data we must keep for legal or accounting reasons, and we will explain if that applies.',
       ],
     },
     {
@@ -463,7 +463,7 @@ export const privacyPage: DocumentPageData = {
     {
       h2: '17. Contact',
       paragraphs: [
-        'If you have questions about this policy or about your data, write to support@b2bar.tech.',
+        'If you have questions about this policy or about your data, write to {{SUPPORT_EMAIL}}.',
       ],
     },
   ],
@@ -494,7 +494,7 @@ export const termsPage: DocumentPageData = {
         'Seller: a user who lists and sells goods through the platform.',
         'Order: a request by a buyer to purchase goods from a seller. Each order is for one seller.',
         'Platform fee: the fee that B2bar charges sellers on completed sales.',
-        'We, us, B2bar: the operator of the service at b2bar.tech.',
+        'We, us, B2bar: the operator of the service at {{SITE_DOMAIN}}.',
       ],
     },
     {
@@ -606,7 +606,7 @@ export const termsPage: DocumentPageData = {
     },
     {
       h2: '18. Contact',
-      paragraphs: ['Questions about these terms? Write to support@b2bar.tech.'],
+      paragraphs: ['Questions about these terms? Write to {{SUPPORT_EMAIL}}.'],
     },
   ],
 };
@@ -770,7 +770,7 @@ export const faqPage: FaqPageData = {
         },
         {
           q: 'How do I close my account or ask for my data?',
-          a: 'There is no self-service deletion or data export yet. Write to support@b2bar.tech from the email address of your account and we will handle your request. See also our [Privacy Policy](/privacy-policy).',
+          a: 'There is no self-service deletion or data export yet. Write to {{SUPPORT_EMAIL}} from the email address of your account and we will handle your request. See also our [Privacy Policy](/privacy-policy).',
         },
       ],
     },
@@ -779,7 +779,7 @@ export const faqPage: FaqPageData = {
       items: [
         {
           q: 'How do I contact support?',
-          a: 'Use the [Support Center](/support) or write to support@b2bar.tech. Include your order number if your question is about an order, and attach a screenshot if something does not work.',
+          a: 'Use the [Support Center](/support) or write to {{SUPPORT_EMAIL}}. Include your order number if your question is about an order, and attach a screenshot if something does not work.',
         },
         {
           q: 'How quickly will I get an answer?',

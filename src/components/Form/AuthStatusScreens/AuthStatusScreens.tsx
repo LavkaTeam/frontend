@@ -1,9 +1,9 @@
+import { SUPPORT_EMAIL } from '@/config/site';
+
 import { AuthStatusCard } from '../AuthStatusCard/AuthStatusCard';
 
 // Result screens of the auth flow. Pages decide which one to show; the dev
 // preview (/dev/auth) renders them through the same pages.
-
-const SUPPORT_EMAIL = 'support@b2bar.tech';
 
 const NEW_VERIFICATION_LINK_HINT =
   'Log in with your email and password, and we will send you a new verification link.';

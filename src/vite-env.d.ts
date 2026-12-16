@@ -4,6 +4,8 @@ interface ImportMetaEnv {
   readonly VITE_API_URL?: string;
   // 'true' on the demo deployment only.
   readonly VITE_DEMO_MODE?: string;
+  // The domain every address is derived from (config/site.ts).
+  readonly VITE_SITE_DOMAIN?: string;
   // Link back to the real site, shown by the demo.
   readonly VITE_PLATFORM_URL?: string;
   readonly VITE_PROD_URL?: string;

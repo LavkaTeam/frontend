@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom';
 import { HeaderMenu } from '@/components/HeaderMenu';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import buttonStyles from '@/components/ui/Button/Button.module.css';
+import { SUPPORT_EMAIL } from '@/config/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 import { useSectionNav } from '../../hooks/useSectionNav';
 import {
-  SUPPORT_EMAIL,
   initialOpenQuestions,
   toAnchorId,
   toggleQuestion,

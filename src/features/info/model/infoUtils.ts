@@ -1,8 +1,12 @@
-const SUPPORT_EMAIL = 'support@b2bar.tech';
+import { SUPPORT_EMAIL, fillSiteTokens } from '@/config/site';
 
-// The only markup in the page copy: [text](/path) links and the support email.
+const escapeRegExp = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// The only markup in the page copy: [text](/path) and [text](mailto:…) links,
+// and the support email on its own.
 const LINK_PATTERN = new RegExp(
-  `\\[([^\\]]+)\\]\\((/[^)\\s]*)\\)|(${SUPPORT_EMAIL.replace(/\./g, '\\.')})`,
+  `\\[([^\\]]+)\\]\\(((?:/|mailto:)[^)\\s]*)\\)|(${escapeRegExp(SUPPORT_EMAIL)})`,
   'g',
 );
 
@@ -11,8 +15,9 @@ interface TextPart {
   href?: string;
 }
 
-/** Cuts a line of copy into plain text and links. */
-const splitLinks = (line: string): TextPart[] => {
+/** Fills the site tokens and cuts a line of copy into plain text and links. */
+const splitLinks = (copy: string): TextPart[] => {
+  const line = fillSiteTokens(copy);
   const parts: TextPart[] = [];
   let end = 0;
   for (const match of line.matchAll(LINK_PATTERN)) {
@@ -64,7 +69,6 @@ const toggleQuestion = (
   });
 
 export {
-  SUPPORT_EMAIL,
   getActiveIndex,
   initialOpenQuestions,
   splitLinks,
