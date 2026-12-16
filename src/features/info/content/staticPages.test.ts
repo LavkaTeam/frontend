@@ -75,6 +75,7 @@ describe('static page data', () => {
       ...faqPage.groups.flatMap((group) => group.items.map((item) => item.a)),
     ];
     for (const { text, href } of lines.flatMap(splitLinks)) {
+      expect(text).not.toContain('{{');
       if (!href) expect(text).not.toContain('](');
       else if (!href.startsWith('mailto:')) expect(routes).toContain(href);
     }

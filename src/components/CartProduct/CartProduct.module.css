@@ -10,6 +10,40 @@
   box-sizing: border-box;
 }
 
+.cardWrapperIssue {
+  border-color: var(--color-brand-burgundy);
+}
+
+.issue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #fbf1f0;
+  color: var(--color-brand-dark-burgundy);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.issueText {
+  margin: 0;
+  font-weight: 500;
+}
+
+.issueRemove {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .cardContent {
   display: grid;
   grid-template-columns: 96px minmax(360px, 1fr) 116px 118px 116px 36px;
@@ -150,7 +184,12 @@
   transition: color 0.2s;
 }
 
-.quantity button:hover {
+.quantity button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.quantity button:hover:not(:disabled) {
   color: var(--color-brand-burgundy);
 }
 

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSellerCartGroups, getCartTotals, type CartDisplayItem } from './cartView';
+import {
+  buildSellerCartGroups,
+  getCartLineIssue,
+  getCartTotals,
+  toCartDisplayItems,
+  type CartDisplayItem,
+} from './cartView';
 
 const item = (overrides: Partial<CartDisplayItem> = {}): CartDisplayItem => ({
   id: 'product-1',
@@ -49,5 +55,53 @@ describe('cart view model', () => {
       totalItems: 3,
       totalWeight: 0,
     });
+  });
+});
+
+describe('unavailable cart lines', () => {
+  it('keeps the availability the backend sends', () => {
+    const [line] = toCartDisplayItems(
+      true,
+      [
+        {
+          productId: 'p',
+          requestedQuantity: 1,
+          isAvailable: false,
+          availableStock: 0,
+        },
+      ],
+      [],
+    );
+
+    expect(line).toMatchObject({ isAvailable: false, availableStock: 0 });
+  });
+
+  it('leaves available lines alone, also without the flag', () => {
+    expect(getCartLineIssue(item())).toBeNull();
+    expect(getCartLineIssue(item({ isAvailable: true }))).toBeNull();
+  });
+
+  it('lets the buyer reduce a quantity above the stock', () => {
+    const issue = getCartLineIssue(
+      item({ isAvailable: false, availableStock: 3, quantity: 5 }),
+    );
+
+    expect(issue?.maxQuantity).toBe(3);
+  });
+
+  it('only offers removal when fewer units cannot help', () => {
+    for (const overrides of [
+      { availableStock: 0 },
+      { availableStock: 3, minimumOrderQuantity: 6 },
+      { availableStock: 50 },
+      {},
+    ]) {
+      const issue = getCartLineIssue(
+        item({ isAvailable: false, quantity: 5, ...overrides }),
+      );
+
+      expect(issue).not.toBeNull();
+      expect(issue?.maxQuantity).toBeUndefined();
+    }
   });
 });

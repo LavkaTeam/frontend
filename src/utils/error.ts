@@ -186,11 +186,39 @@ const getErrorFieldMessage = (error: unknown, field: string) => {
   return toDisplayMessage(collectMessages(value)[0] || '');
 };
 
+// A validation failure is a flat {field: message} map with status 400 and no
+// code. Returns it with form-style keys (wholesalePrices[0].price becomes
+// wholesalePrices.0.price), or nothing for any other error.
+const getFieldErrors = (error: unknown): Record<string, string> => {
+  if (
+    !error ||
+    typeof error !== 'object' ||
+    error instanceof Error ||
+    getErrorStatus(error) !== 400 ||
+    getErrorCode(error) ||
+    'error' in error
+  ) {
+    return {};
+  }
+
+  return Object.fromEntries(
+    Object.entries(error)
+      .filter(
+        (entry): entry is [string, string] =>
+          entry[0] !== 'status' &&
+          entry[0] !== 'message' &&
+          typeof entry[1] === 'string',
+      )
+      .map(([field, message]) => [field.replace(/\[(\d+)\]/g, '.$1'), message]),
+  );
+};
+
 export {
   extractErrorMessage,
   getErrorCode,
   getErrorDetails,
   getErrorFieldMessage,
+  getFieldErrors,
   getRetryAfterSeconds,
   getErrorStatus,
   isSellerNotVerifiedError,

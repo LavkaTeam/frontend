@@ -30,6 +30,7 @@ import {
 } from '@/schemas/checkoutSchema';
 import type { UserResponse } from '@/types/user';
 import { extractErrorMessage } from '@/utils/error';
+import { applyServerFieldErrors } from '@/utils/formErrors';
 import { buildSellerGroups } from '@/features/checkout/model/sellerGroups';
 import {
   saveCheckoutSuccessOrders,
@@ -50,10 +51,23 @@ import {
 
 import styles from './Checkout.module.css';
 
+// Backend validation keys that match an input of this form.
+const CHECKOUT_FIELDS = [
+  'shippingDetails.firstName',
+  'shippingDetails.lastName',
+  'shippingDetails.phone',
+  'shippingDetails.city',
+  'shippingDetails.warehouseNumber',
+  'shippingDetails.addressLine',
+  'orderComment',
+] as const;
+
 const Checkout = () => {
   const { showToast } = useToast();
   const navigate = useNavigate();
-  const { data: cart, isLoading: isCartLoading } = useGetCart(true);
+  const { data: cart, isLoading: isCartLoading } = useGetCart(true, {
+    refetchOnMount: 'always',
+  });
   const { data: user, isLoading: isUserLoading } = useUser();
   const checkoutOrder = useCheckoutOrder();
   const createDemoSessionMutation = useCreateDemoPaymentSession();
@@ -79,6 +93,7 @@ const Checkout = () => {
     control,
     trigger,
     getValues,
+    setError,
     formState: { errors },
     addressMode,
     savedAddresses,
@@ -219,6 +234,38 @@ const Checkout = () => {
     );
   }
 
+  if (cart.items.some((item) => item.isAvailable === false)) {
+    return (
+      <main className={`container ${styles.checkout}`}>
+        <div className={styles.header}>
+          <HeadingH3>Checkout</HeadingH3>
+        </div>
+
+        <section className={styles.emptyState}>
+          <div className={styles.emptyStateCard}>
+            <div className={styles.emptyStateIcon}>
+              <EmptyCartIcon />
+            </div>
+            <div className={styles.emptyStateContent}>
+              <p className={styles.emptyStateEyebrow}>Check your cart</p>
+              <h4 className={styles.emptyStateTitle}>
+                Some products are unavailable
+              </h4>
+              <p className={styles.emptyStateText}>
+                Remove them or reduce the quantity, then continue with checkout.
+              </p>
+            </div>
+            <div className={styles.emptyStateActions}>
+              <Link to='/cart'>
+                <Button>Return to cart</Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   const sellerGroups = buildSellerGroups(cart.items);
 
   const hasMultipleSellers = sellerGroups.length > 1;
@@ -290,6 +337,18 @@ const Checkout = () => {
         error && typeof error === 'object' && 'status' in error
           ? Number((error as { status?: unknown }).status)
           : undefined;
+      // 400 field maps: put the messages under the inputs as well.
+      applyServerFieldErrors(
+        error,
+        setError,
+        Object.fromEntries(CHECKOUT_FIELDS.map((field) => [field, [field]])),
+      );
+
+      // Stock or a seller changed: reload the cart so it marks the lines.
+      if (status === 409) {
+        queryClient.invalidateQueries({ queryKey: ['cart'] });
+      }
+
       const message =
         status === 404 && data.paymentMethod === 'CARD_ONLINE'
           ? 'Online payment is currently unavailable. Please choose another payment method.'

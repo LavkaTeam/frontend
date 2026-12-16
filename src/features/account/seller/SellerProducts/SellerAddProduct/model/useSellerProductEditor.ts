@@ -16,7 +16,7 @@ import {
 } from '@/schemas/productSchema';
 import type { ProductImage } from '@/types/productCard';
 import { clearDraftFromDB, getDraftFromDB, saveDraftToDB } from '@/utils/draftStorage';
-import { extractErrorMessage } from '@/utils/error';
+import { extractErrorMessage, getFieldErrors } from '@/utils/error';
 
 import type { LocalImage } from '../ProductImageGallery/ProductImageGallery';
 
@@ -336,6 +336,11 @@ export const useSellerProductEditor = ({
       setImages((previous) => previous.map((image) =>
         image.status === 'uploading' ? { ...image, status: 'error' } : image,
       ));
+      // Show what the backend rejected next to the inputs as well.
+      const fieldErrors = Object.entries(getFieldErrors(error)).map(
+        ([field, message]) => [field.replace(/^tags\.\d+$/, 'tags'), message],
+      );
+      setErrors(Object.fromEntries(fieldErrors));
       showToast(extractErrorMessage(error, 'Failed to save product.'), 'error');
     }
   };

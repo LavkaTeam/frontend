@@ -10,6 +10,7 @@ import { useToast } from '@/hooks/useToast';
 import type { OrderResponseDto } from '@/types/order';
 import { extractErrorMessage } from '@/utils/error';
 
+import { canOfferNextStep } from '../../../model/orderActions';
 import { formatOrderStatus } from '../../../model/orderDisplay';
 import styles from '../BuyerOrder.module.css';
 
@@ -87,12 +88,10 @@ const SellerOrderHeaderActions = ({ order }: SellerOrderHeaderActionsProps) => {
     order.shippingDetails.trackingNumber || '',
   );
 
-  const isOfflinePayment =
-    order.paymentMethod !== 'CARD_ONLINE' && order.paymentStatus !== 'PAID';
-  const transition =
-    order.orderStatus === 'DELIVERED' && !isOfflinePayment
-      ? undefined
-      : STATUS_TRANSITIONS[order.orderStatus];
+  const transition = canOfferNextStep(order)
+    ? STATUS_TRANSITIONS[order.orderStatus]
+    : undefined;
+  const isRefunded = order.paymentStatus === 'REFUNDED';
 
   useEffect(() => {
     setTrackingNumber(order.shippingDetails.trackingNumber || '');
@@ -166,13 +165,15 @@ const SellerOrderHeaderActions = ({ order }: SellerOrderHeaderActionsProps) => {
   if (!transition) {
     return (
       <div className={styles.headerStatusNote}>
-        {order.paymentMethod === 'CARD_ONLINE' &&
-        order.paymentStatus === 'AWAITING_PAYMENT'
-          ? 'The buyer has not completed the online payment yet.'
+        {isRefunded
+          ? 'The payment for this order was refunded.'
           : order.paymentMethod === 'CARD_ONLINE' &&
-              order.paymentStatus === 'FAILED'
-            ? 'The buyer can retry the online payment.'
-            : `Current status: ${formatOrderStatus(order.orderStatus)}`}
+              order.paymentStatus === 'AWAITING_PAYMENT'
+            ? 'The buyer has not completed the online payment yet.'
+            : order.paymentMethod === 'CARD_ONLINE' &&
+                order.paymentStatus === 'FAILED'
+              ? 'The buyer can retry the online payment.'
+              : `Current status: ${formatOrderStatus(order.orderStatus)}`}
       </div>
     );
   }

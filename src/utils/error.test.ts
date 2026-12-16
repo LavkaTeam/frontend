@@ -8,6 +8,7 @@ import {
   getRetryAfterSeconds,
   isSellerNotVerifiedError,
   retryOnServerError,
+  getFieldErrors,
 } from './error';
 import { applyServerFieldErrors } from './formErrors';
 
@@ -143,5 +144,26 @@ describe('getRetryAfterSeconds', () => {
     expect(getRetryAfterSeconds({ status: 401, code: 'INVALID_CREDENTIALS' })).toBe(
       0,
     );
+  });
+});
+
+describe('getFieldErrors', () => {
+  it('turns a validation map into form keys', () => {
+    expect(
+      getFieldErrors({
+        status: 400,
+        'wholesalePrices[0].price': 'Too high',
+        'shippingDetails.phone': 'Bad phone',
+      }),
+    ).toEqual({
+      'wholesalePrices.0.price': 'Too high',
+      'shippingDetails.phone': 'Bad phone',
+    });
+  });
+
+  it('ignores coded errors, other statuses and plain errors', () => {
+    expect(getFieldErrors({ status: 400, error: 'x', code: 'BAD_REQUEST' })).toEqual({});
+    expect(getFieldErrors({ status: 409, price: 'x' })).toEqual({});
+    expect(getFieldErrors(new Error('x'))).toEqual({});
   });
 });

@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from '@/config/site';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -31,7 +32,7 @@ describe('FAQ page', () => {
     for (const id of ['orders-and-documents', 'account-and-security']) {
       expect(html).toContain(`href="#${id}"`);
     }
-    expect(html).toContain('href="mailto:support@b2bar.tech"');
+    expect(html).toContain(`href="mailto:${SUPPORT_EMAIL}"`);
     expect(html).toContain('href="/support"');
   });
 });

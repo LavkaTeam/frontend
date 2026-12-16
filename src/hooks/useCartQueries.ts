@@ -61,8 +61,12 @@ const buildCartState = (
   };
 };
 
-export const useGetCart = (isAuthenticated: boolean) => {
+export const useGetCart = (
+  isAuthenticated: boolean,
+  options?: { refetchOnMount: 'always' },
+) => {
   return useQuery({
+    ...options,
     queryKey: cartQueryKey,
     queryFn: getCart,
     enabled: isAuthenticated,

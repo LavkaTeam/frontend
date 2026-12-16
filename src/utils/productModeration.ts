@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from '@/config/site';
 import type { Product, ProductStatus } from '@/types/productCard';
 
 export type ModerationNoticeKind = 'REJECTED' | 'BLOCKED' | 'UNDER_REVIEW';
@@ -28,7 +29,7 @@ export const getModerationNotice = (
     return {
       kind: 'BLOCKED',
       title: 'Blocked by a moderator',
-      text: 'The product is hidden from the catalog and cannot be activated until the block is lifted. You can still fix the details; to dispute the decision, write to support@b2bar.tech.',
+      text: `The product is hidden from the catalog and cannot be activated until the block is lifted. You can still fix the details; to dispute the decision, write to ${SUPPORT_EMAIL}.`,
       reason: product.moderationReason,
     };
   }

@@ -59,8 +59,9 @@ What the repository already had, and what it meant for the demo.
 |---|---|---|---|
 | `VITE_API_URL` | `https://api.demo.b2bar.tech/api` | the production API | |
 | `VITE_DEMO_MODE` | `true` | not set | switches demo mode on |
-| `VITE_PLATFORM_URL` | not set | not set | address of the real platform for the links in the demo (banner, menu, landing, footer); the links are hidden when it is not set. `VITE_PROD_URL` is the old name and still works |
-| `VITE_DEMO_URL` | optional | optional | in production: adds a "Try the demo" link to the footer; in the demo: the host shown in the browser sketch on `/demo` (the current host if unset) |
+| `VITE_SITE_DOMAIN` | optional | optional | the domain the addresses below are derived from, see "Changing the domain" in the README |
+| `VITE_PLATFORM_URL` | not set | not set | address of the real platform for the links in the demo (banner, menu, landing, footer); `https://app.<domain>` if unset, hidden without a domain. `VITE_PROD_URL` is the old name and still works |
+| `VITE_DEMO_URL` | optional | optional | `https://demo.<domain>` if unset; in production: the "Try the demo" link in the footer; in the demo: the host shown in the browser sketch on `/demo` (the current host if unset) |
 | `VITE_DEMO_MOCK` | dev server only | not set | fake backend for UI work |
 | `VITE_DEMO_MOCK_DELAY` | dev server only | not set | delay of the fake backend, ms |
 
@@ -429,6 +430,7 @@ settings: Vite preset, Node 22.x, default install and build commands, `vercel.js
 |---|---|---|
 | `VITE_API_URL` | platform API + `/api` | demo API + `/api` |
 | `VITE_DEMO_MODE` | not set | `true` |
+| `VITE_SITE_DOMAIN` | optional | optional |
 | `VITE_PLATFORM_URL` | not set | the platform site |
 | `VITE_DEMO_URL` | the demo site | the demo site |
 

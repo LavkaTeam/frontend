@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { ProductImage } from '@/types/productCard';
 
 import { DeleteIcon } from '../ui/icons/DeleteIcon';
+import { getCartLineIssue } from '@/features/cart/model/cartView';
 import { useCartActions } from '@/hooks/useCartActions';
 import { resolvePricing } from '@/utils/pricing';
 import type { WholesalePrice } from '@/types/productCard';
@@ -24,6 +25,8 @@ type CartProductProps = {
     discountPrice?: number;
     wholesalePrices?: WholesalePrice[];
     taxRate?: number;
+    isAvailable?: boolean;
+    availableStock?: number;
   };
   displayQuantity: number;
   serverQuantity: number;
@@ -63,10 +66,14 @@ const CartProduct = ({
     card.mainImage?.url || 'https://placehold.co/400?text=No+Image';
 
   const isRemoving = isRemovingItem(card.id);
+  const issue = getCartLineIssue({ ...card, quantity: serverQuantity });
+  const isGone = Boolean(issue) && issue?.maxQuantity === undefined;
 
   return (
     <div className={styles.card}>
-      <div className={styles.cardWrapper}>
+      <div
+        className={`${styles.cardWrapper} ${issue ? styles.cardWrapperIssue : ''}`}
+      >
         <div className={styles.cardContent}>
           <Link to={`/product/${card.id}`} className={styles.cardImg}>
             <img src={imageUrl} alt={card.name} />
@@ -115,9 +122,18 @@ const CartProduct = ({
           </div>
           <div className={styles.quantity}>
             <button
-              onClick={() => updateQuantity(card.id, displayQuantity - 1)}
+              // Above the stock, one click goes straight to what is left.
+              onClick={() =>
+                updateQuantity(
+                  card.id,
+                  Math.min(
+                    displayQuantity - 1,
+                    issue?.maxQuantity ?? displayQuantity,
+                  ),
+                )
+              }
               className={styles.quantityBtn}
-              disabled={isRemoving || displayQuantity <= minOrderQty}
+              disabled={isRemoving || isGone || displayQuantity <= minOrderQty}
             >
               -
             </button>
@@ -125,7 +141,7 @@ const CartProduct = ({
             <button
               onClick={() => updateQuantity(card.id, displayQuantity + 1)}
               className={styles.quantityBtn}
-              disabled={isRemoving}
+              disabled={isRemoving || Boolean(issue)}
             >
               +
             </button>
@@ -142,6 +158,19 @@ const CartProduct = ({
             <DeleteIcon />
           </button>
         </div>
+        {issue ? (
+          <div className={styles.issue}>
+            <p className={styles.issueText}>{issue.text}</p>
+            <button
+              type='button'
+              onClick={() => removeItem(card.id)}
+              className={styles.issueRemove}
+              disabled={isRemoving}
+            >
+              Remove
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );
