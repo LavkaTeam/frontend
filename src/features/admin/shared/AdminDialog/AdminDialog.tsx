@@ -1,4 +1,6 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+
+import { trapTabKey } from './trapTabKey';
 
 import { Button } from '@/components/ui/Button';
 import { StatusIcon, type StatusIconVariant } from '@/components/ui/StatusIcon';
@@ -23,6 +25,8 @@ interface AdminDialogProps {
   confirmDisabled?: boolean;
   // Backend error shown inside the dialog, so it stays in context.
   error?: string;
+  // 'wide' for content that needs room, e.g. an image.
+  size?: 'default' | 'wide';
   onConfirm: () => void;
   onClose: () => void;
 }
@@ -42,10 +46,31 @@ const AdminDialog = ({
   isBusy = false,
   confirmDisabled = false,
   error,
+  size = 'default',
   onConfirm,
   onClose,
 }: AdminDialogProps) => {
   const titleId = useId();
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  // Read while rendering the opening: a field with `autoFocus` takes the focus
+  // before any effect runs.
+  const openerRef = useRef<HTMLElement | null>(null);
+  const wasOpen = useRef(false);
+  if (isOpen !== wasOpen.current) {
+    wasOpen.current = isOpen;
+    if (isOpen) openerRef.current = document.activeElement as HTMLElement;
+  }
+
+  // Focus moves into the dialog and returns to where it was.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const modal = modalRef.current;
+    if (modal && !modal.contains(document.activeElement)) modal.focus();
+
+    return () => openerRef.current?.focus();
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -56,6 +81,7 @@ const AdminDialog = ({
     const handleKeyDown = (event: KeyboardEvent) => {
       // A request in flight cannot be cancelled, so the dialog stays.
       if (event.key === 'Escape' && !isBusy) onClose();
+      if (modalRef.current) trapTabKey(event, modalRef.current);
     };
     document.addEventListener('keydown', handleKeyDown);
 
@@ -75,7 +101,9 @@ const AdminDialog = ({
       }}
     >
       <div
-        className={styles.modal}
+        ref={modalRef}
+        tabIndex={-1}
+        className={`${styles.modal} ${size === 'wide' ? styles.wide : ''}`}
         role='dialog'
         aria-modal='true'
         aria-labelledby={titleId}

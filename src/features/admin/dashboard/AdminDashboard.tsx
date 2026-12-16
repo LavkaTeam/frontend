@@ -98,7 +98,7 @@ const AdminDashboardSkeleton = () => (
       description='What needs your attention and how the marketplace is doing.'
     />
     <section className={styles.metricsGrid}>
-      {[0, 1, 2].map((index) => (
+      {[0, 1, 2, 3].map((index) => (
         <MetricCardSkeleton key={index} />
       ))}
     </section>
@@ -207,6 +207,13 @@ const AdminDashboard = () => {
               accent='green'
               to='/admin/products?status=UNDER_REVIEW'
               actionLabel='Review products'
+            />
+            <QueueCard
+              label='New feedback'
+              count={stats.queues.newFeedback}
+              accent='green'
+              to='/admin/feedback?status=NEW'
+              actionLabel='Read messages'
             />
           </section>
 

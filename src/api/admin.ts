@@ -27,6 +27,12 @@ import type {
   AdminVerificationRequest,
   AdminVerificationResponse,
 } from '@/types/admin';
+import type {
+  AdminFeedbackDetails,
+  AdminFeedbackListItem,
+  AdminFeedbackListParams,
+  UpdateFeedbackStatusRequest,
+} from '@/types/support';
 
 type QueryValue = string | number | boolean | undefined;
 
@@ -150,3 +156,28 @@ export const unblockAdminProduct = (id: string) =>
 
 export const getAdminAudit = (params: AdminAuditListParams) =>
   fetchData<AdminPage<AdminAuditEntry>>(`/admin/audit${toQueryString(params)}`);
+
+/* ---------- Support messages ---------- */
+
+export const getAdminFeedbackList = (params: AdminFeedbackListParams) =>
+  fetchData<AdminPage<AdminFeedbackListItem>>(
+    `/admin/support/feedback${toQueryString(params)}`,
+  );
+
+export const getAdminFeedback = (id: string) =>
+  fetchData<AdminFeedbackDetails>(`/admin/support/feedback/${id}`);
+
+export const updateAdminFeedbackStatus = (
+  id: string,
+  data: UpdateFeedbackStatusRequest,
+) =>
+  fetchData<AdminFeedbackDetails>(`/admin/support/feedback/${id}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+
+// Needs the Authorization header, so it cannot be a plain <img src>.
+export const getAdminFeedbackAttachment = (id: string, attachmentId: string) =>
+  fetchData<Blob>(`/admin/support/feedback/${id}/attachments/${attachmentId}`, {
+    responseType: 'blob',
+  });

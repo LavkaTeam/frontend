@@ -12,6 +12,10 @@ import {
   blockAdminProduct,
   decideAdminVerification,
   getAdminAudit,
+  getAdminFeedback,
+  getAdminFeedbackAttachment,
+  getAdminFeedbackList,
+  updateAdminFeedbackStatus,
   getAdminOrders,
   getAdminPayouts,
   getAdminProducts,
@@ -34,7 +38,8 @@ import type {
   AdminUserListParams,
   AdminVerificationRequest,
 } from '@/types/admin';
-import { retryOnServerError } from '@/utils/error';
+import type { AdminFeedbackListParams, FeedbackStatus } from '@/types/support';
+import { getErrorStatus, retryOnServerError } from '@/utils/error';
 
 export const adminKeys = {
   all: ['admin'] as const,
@@ -50,6 +55,13 @@ export const adminKeys = {
     [...adminKeys.all, 'products', params ?? {}] as const,
   audit: (params?: AdminAuditListParams) =>
     [...adminKeys.all, 'audit', params ?? {}] as const,
+  feedbackList: (params?: AdminFeedbackListParams) =>
+    [...adminKeys.all, 'feedback', params ?? {}] as const,
+  feedbackMessage: (id: string) =>
+    [...adminKeys.all, 'feedbackMessage', id] as const,
+  // Outside `all`: a file never changes, so admin actions must not refetch it.
+  attachment: (id: string, attachmentId: string) =>
+    ['adminAttachment', id, attachmentId] as const,
 };
 
 const listOptions = {
@@ -109,6 +121,29 @@ export const useAdminAudit = (params: AdminAuditListParams) =>
     queryKey: adminKeys.audit(params),
     queryFn: () => getAdminAudit(params),
     ...listOptions,
+  });
+
+export const useAdminFeedbackList = (params: AdminFeedbackListParams) =>
+  useQuery({
+    queryKey: adminKeys.feedbackList(params),
+    queryFn: () => getAdminFeedbackList(params),
+    ...listOptions,
+  });
+
+export const useAdminFeedbackMessage = (id: string) =>
+  useQuery({
+    queryKey: adminKeys.feedbackMessage(id),
+    queryFn: () => getAdminFeedback(id),
+    enabled: Boolean(id),
+    retry: retryOnServerError,
+  });
+
+export const useAdminFeedbackAttachment = (id: string, attachmentId: string) =>
+  useQuery({
+    queryKey: adminKeys.attachment(id, attachmentId),
+    queryFn: () => getAdminFeedbackAttachment(id, attachmentId),
+    staleTime: Infinity,
+    retry: retryOnServerError,
   });
 
 /* ---------- Mutations ---------- */
@@ -244,5 +279,19 @@ export const useAdminUnblockProduct = () => {
   return useMutation({
     mutationFn: (productId: string) => unblockAdminProduct(productId),
     onSuccess: invalidate,
+  });
+};
+
+export const useUpdateAdminFeedbackStatus = (id: string) => {
+  const invalidate = useInvalidateAdmin();
+
+  return useMutation({
+    mutationFn: (status: FeedbackStatus) =>
+      updateAdminFeedbackStatus(id, { status }),
+    onSuccess: invalidate,
+    // 409: the status is not what the card shows any more, so reload it.
+    onError: (error) => {
+      if (getErrorStatus(error) === 409) return invalidate();
+    },
   });
 };

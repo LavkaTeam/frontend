@@ -29,6 +29,10 @@
   animation: slideUp 0.2s ease-out;
 }
 
+.wide {
+  max-width: 880px;
+}
+
 .header {
   display: flex;
   align-items: flex-start;

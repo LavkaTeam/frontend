@@ -6,6 +6,7 @@ import type {
   ProductImage,
   ProductStatus,
 } from './productCard';
+import type { FeedbackStatus } from './support';
 import type { Address, VerificationStatus } from './user';
 
 export interface AdminPage<T> {
@@ -41,6 +42,11 @@ export interface AdminStats {
     pendingPayouts: number;
     blockedProducts: number;
     productsToReview: number;
+    newFeedback: number;
+  };
+  feedback: {
+    total: number;
+    byStatus: Partial<Record<FeedbackStatus, number>>;
   };
   orders: {
     total: number;
@@ -280,10 +286,11 @@ export type AdminAuditAction =
   | 'PRODUCT_REJECTED'
   | 'ORDER_STATUS_CHANGED'
   | 'DOCUMENT_GENERATED'
-  | 'ORDER_REFUNDED';
+  | 'ORDER_REFUNDED'
+  | 'SUPPORT_STATUS_CHANGED';
 
 export type AdminAuditTargetType =
-  'USER' | 'PAYOUT' | 'PRODUCT' | 'SELLER' | 'ORDER';
+  'USER' | 'PAYOUT' | 'PRODUCT' | 'SELLER' | 'ORDER' | 'SUPPORT';
 
 export interface AdminAuditListParams extends AdminPageParams {
   action?: AdminAuditAction;

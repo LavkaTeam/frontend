@@ -1,0 +1,46 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.reference {
+  color: var(--color-gray-900);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.email {
+  overflow: hidden;
+  color: var(--color-gray-900);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--color-gray-500);
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.photos,
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.warning {
+  display: inline-flex;
+  color: var(--color-orange);
+}
