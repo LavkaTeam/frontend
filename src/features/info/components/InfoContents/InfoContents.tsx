@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import styles from './InfoContents.module.css';
@@ -13,9 +13,24 @@ interface InfoContentsProps {
 // block above the text on narrow screens.
 const InfoContents = ({ items, activeId, onSelect }: InfoContentsProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const contents = useRef<HTMLElement>(null);
+
+  // A long list scrolls on its own: keep the current entry in sight without
+  // moving the page.
+  useEffect(() => {
+    const box = contents.current;
+    const current = box?.querySelector('[aria-current]');
+    if (!box || !current) return;
+    const outer = box.getBoundingClientRect();
+    const inner = current.getBoundingClientRect();
+    if (inner.top < outer.top) box.scrollTop -= outer.top - inner.top;
+    else if (inner.bottom > outer.bottom) {
+      box.scrollTop += inner.bottom - outer.bottom;
+    }
+  }, [activeId]);
 
   return (
-    <nav className={styles.contents} aria-label='Contents'>
+    <nav ref={contents} className={styles.contents} aria-label='Contents'>
       <p className={styles.title}>Contents</p>
       <button
         type='button'

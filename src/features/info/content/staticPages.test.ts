@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { toAnchorId } from '../model/infoUtils';
+import { splitLinks, toAnchorId } from '../model/infoUtils';
 import {
   becomeSellerPage,
   faqPage,
@@ -42,8 +42,9 @@ describe('static page data', () => {
   it('answers every question', () => {
     expect(faqPage.groups.map((group) => group.title)).toEqual([
       'Buying',
+      'Orders and documents',
       'Selling',
-      'Account',
+      'Account and security',
       'Support',
     ]);
     for (const group of faqPage.groups) {
@@ -51,6 +52,31 @@ describe('static page data', () => {
         expect(item.q).toBeTruthy();
         expect(item.a).toBeTruthy();
       }
+    }
+  });
+
+  it('links only to existing pages and leaves no raw markup', () => {
+    const routes = [
+      '/faq',
+      '/support',
+      '/become-a-seller',
+      '/seller-rules',
+      '/privacy-policy',
+      '/terms',
+    ];
+    const lines = [
+      ...documents.flatMap((page) =>
+        page.sections.flatMap((section) => [
+          ...(section.paragraphs ?? []),
+          ...(section.list ?? []),
+          ...(section.steps ?? []),
+        ]),
+      ),
+      ...faqPage.groups.flatMap((group) => group.items.map((item) => item.a)),
+    ];
+    for (const { text, href } of lines.flatMap(splitLinks)) {
+      if (!href) expect(text).not.toContain('](');
+      else if (!href.startsWith('mailto:')) expect(routes).toContain(href);
     }
   });
 });

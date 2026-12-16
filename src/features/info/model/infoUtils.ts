@@ -1,17 +1,9 @@
 const SUPPORT_EMAIL = 'support@b2bar.tech';
 
-// Phrases in the page copy that become links.
-const LINKS: Record<string, string> = {
-  [SUPPORT_EMAIL]: `mailto:${SUPPORT_EMAIL}`,
-  'Rules for Sellers': '/seller-rules',
-  'How to Become a Seller': '/become-a-seller',
-  'Support Center': '/support',
-};
-
+// The only markup in the page copy: [text](/path) links and the support email.
 const LINK_PATTERN = new RegExp(
-  `(${Object.keys(LINKS)
-    .map((phrase) => phrase.replace(/\./g, '\\.'))
-    .join('|')})`,
+  `\\[([^\\]]+)\\]\\((/[^)\\s]*)\\)|(${SUPPORT_EMAIL.replace(/\./g, '\\.')})`,
+  'g',
 );
 
 interface TextPart {
@@ -19,17 +11,23 @@ interface TextPart {
   href?: string;
 }
 
-/** Cuts a sentence into plain text and links; a page never links to itself. */
-const splitLinks = (text: string, currentPath: string): TextPart[] =>
-  text
-    .split(LINK_PATTERN)
-    .filter(Boolean)
-    .map((part) => {
-      const href = LINKS[part];
-      return href && href !== currentPath
-        ? { text: part, href }
-        : { text: part };
-    });
+/** Cuts a line of copy into plain text and links. */
+const splitLinks = (line: string): TextPart[] => {
+  const parts: TextPart[] = [];
+  let end = 0;
+  for (const match of line.matchAll(LINK_PATTERN)) {
+    const [found, label, path, email] = match;
+    if (match.index > end) parts.push({ text: line.slice(end, match.index) });
+    parts.push(
+      email
+        ? { text: email, href: `mailto:${email}` }
+        : { text: label, href: path },
+    );
+    end = match.index + found.length;
+  }
+  if (end < line.length) parts.push({ text: line.slice(end) });
+  return parts;
+};
 
 const toAnchorId = (heading: string) =>
   heading

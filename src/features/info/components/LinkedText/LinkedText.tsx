@@ -5,13 +5,11 @@ import styles from './LinkedText.module.css';
 
 interface LinkedTextProps {
   text: string;
-  /** Path of the page showing the text. */
-  currentPath: string;
 }
 
-const LinkedText = ({ text, currentPath }: LinkedTextProps) => (
+const LinkedText = ({ text }: LinkedTextProps) => (
   <>
-    {splitLinks(text, currentPath).map(({ text: part, href }, index) => {
+    {splitLinks(text).map(({ text: part, href }, index) => {
       if (!href) return part;
       return href.startsWith('mailto:') ? (
         <a key={index} href={href} className={styles.link}>

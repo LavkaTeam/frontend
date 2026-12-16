@@ -22,10 +22,6 @@ const DocumentPage = ({ page }: { page: DocumentPageData }) => {
   }));
   const { activeId, goTo } = useSectionNav(contents.map((item) => item.id));
 
-  const renderText = (text: string) => (
-    <LinkedText text={text} currentPath={page.path} />
-  );
-
   return (
     <div className='container'>
       <div className={styles.page}>
@@ -68,19 +64,25 @@ const DocumentPage = ({ page }: { page: DocumentPageData }) => {
               >
                 <h2 className={styles.h2}>{section.h2}</h2>
                 {section.paragraphs?.map((text) => (
-                  <p key={text}>{renderText(text)}</p>
+                  <p key={text}>
+                    <LinkedText text={text} />
+                  </p>
                 ))}
                 {section.steps ? (
                   <ol className={styles.steps}>
                     {section.steps.map((text) => (
-                      <li key={text}>{renderText(text)}</li>
+                      <li key={text}>
+                        <LinkedText text={text} />
+                      </li>
                     ))}
                   </ol>
                 ) : null}
                 {section.list ? (
                   <ul className={styles.list}>
                     {section.list.map((text) => (
-                      <li key={text}>{renderText(text)}</li>
+                      <li key={text}>
+                        <LinkedText text={text} />
+                      </li>
                     ))}
                   </ul>
                 ) : null}

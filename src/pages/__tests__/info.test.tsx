@@ -9,6 +9,7 @@ import {
   faqPage,
   sellerRulesPage,
 } from '@/features/info';
+import { toAnchorId } from '@/features/info/model/infoUtils';
 import type { ReactElement } from 'react';
 
 // The category menu needs the store and the query client; it is not under test.
@@ -27,7 +28,9 @@ describe('FAQ page', () => {
 
     expect(count(html, /aria-expanded="true"/g)).toBe(1);
     expect(count(html, /aria-expanded="false"/g)).toBe(questions.length - 1);
-    expect(html).toContain('href="#selling"');
+    for (const id of ['orders-and-documents', 'account-and-security']) {
+      expect(html).toContain(`href="#${id}"`);
+    }
     expect(html).toContain('href="mailto:support@b2bar.tech"');
     expect(html).toContain('href="/support"');
   });
@@ -37,12 +40,13 @@ describe('document page', () => {
   it('lists every section in the contents', () => {
     const html = render(<DocumentPage page={sellerRulesPage} />);
 
-    for (const id of ['1-accurate-listings', 'questions']) {
+    for (const section of sellerRulesPage.sections) {
+      const id = toAnchorId(section.h2);
       expect(html).toContain(`href="#${id}"`);
       expect(html).toContain(`id="${id}"`);
     }
     expect(count(html, /<section /g)).toBe(sellerRulesPage.sections.length);
-    expect(html).toContain('Last updated: 13 December 2026');
+    expect(html).toContain(`Last updated: ${sellerRulesPage.updatedAt}`);
   });
 
   it('renders steps, lists and the buttons without a date', () => {

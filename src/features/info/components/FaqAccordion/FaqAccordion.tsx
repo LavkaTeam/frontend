@@ -8,16 +8,9 @@ interface FaqAccordionProps {
   id: string;
   openItem: number | null;
   onToggle: (item: number) => void;
-  currentPath: string;
 }
 
-const FaqAccordion = ({
-  group,
-  id,
-  openItem,
-  onToggle,
-  currentPath,
-}: FaqAccordionProps) => (
+const FaqAccordion = ({ group, id, openItem, onToggle }: FaqAccordionProps) => (
   <div className={styles.card}>
     {group.items.map((item, index) => {
       const isOpen = openItem === index;
@@ -47,7 +40,7 @@ const FaqAccordion = ({
           >
             <div className={styles.answer}>
               <p>
-                <LinkedText text={item.a} currentPath={currentPath} />
+                <LinkedText text={item.a} />
               </p>
             </div>
           </div>

@@ -9,19 +9,22 @@ import {
 } from './infoUtils';
 
 describe('info page helpers', () => {
-  it('links emails and page names, but not the current page', () => {
-    expect(splitLinks('Write to support@b2bar.tech.', '/terms')).toEqual([
-      { text: 'Write to ' },
+  it('turns markdown links and the support email into links', () => {
+    expect(
+      splitLinks('See [FAQ](/faq) or write to support@b2bar.tech.'),
+    ).toEqual([
+      { text: 'See ' },
+      { text: 'FAQ', href: '/faq' },
+      { text: ' or write to ' },
       { text: 'support@b2bar.tech', href: 'mailto:support@b2bar.tech' },
       { text: '.' },
     ]);
-    expect(splitLinks('In Rules for Sellers.', '/faq')[1]).toEqual({
-      text: 'Rules for Sellers',
-      href: '/seller-rules',
-    });
-    expect(splitLinks('In Rules for Sellers.', '/seller-rules')[1]).toEqual({
-      text: 'Rules for Sellers',
-    });
+  });
+
+  it('leaves other text as it is', () => {
+    expect(splitLinks('Rules for Sellers [1] (new)')).toEqual([
+      { text: 'Rules for Sellers [1] (new)' },
+    ]);
   });
 
   it('builds anchors from headings', () => {

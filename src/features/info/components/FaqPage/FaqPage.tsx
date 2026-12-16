@@ -80,7 +80,6 @@ const FaqPage = ({ page }: { page: FaqPageData }) => {
                         toggleQuestion(current, groupIndex, item),
                       )
                     }
-                    currentPath={page.path}
                   />
                 </section>
               ))}
